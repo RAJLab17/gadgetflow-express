@@ -26,6 +26,7 @@ export type Database = {
           product_variant: string | null
           shopify_draft_order_id: string | null
         }
+        ComputedFields: never
         Insert: {
           converted?: boolean
           created_at?: string
@@ -56,6 +57,7 @@ export type Database = {
           remaining: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           id: number
           remaining: number
@@ -74,6 +76,7 @@ export type Database = {
           email: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -111,6 +114,7 @@ export type Database = {
           street_address: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           country?: string
@@ -169,6 +173,7 @@ export type Database = {
           product_name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           min_final_price: number
@@ -192,6 +197,7 @@ export type Database = {
           id: string
           product_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           fingerprint: string
@@ -212,6 +218,7 @@ export type Database = {
           email: string
           review_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -245,6 +252,7 @@ export type Database = {
           id: string
           ip_hash: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -277,6 +285,7 @@ export type Database = {
           updated_at: string
           verified_purchase: boolean
         }
+        ComputedFields: never
         Insert: {
           comment: string
           created_at?: string
@@ -322,6 +331,7 @@ export type Database = {
           id: string
           visited_at: string
         }
+        ComputedFields: never
         Insert: {
           id: string
           visited_at?: string
@@ -337,6 +347,7 @@ export type Database = {
           count: number
           id: number
         }
+        ComputedFields: never
         Insert: {
           count?: number
           id?: number
@@ -352,6 +363,7 @@ export type Database = {
           count: number
           id: number
         }
+        ComputedFields: never
         Insert: {
           count?: number
           id?: number
@@ -381,6 +393,7 @@ export type Database = {
           title: string | null
           verified_purchase: boolean | null
         }
+        ComputedFields: never
         Insert: {
           comment?: string | null
           created_at?: string | null
@@ -418,8 +431,14 @@ export type Database = {
     }
     Functions: {
       decrement_founder_stock: { Args: { _units?: number }; Returns: number }
-      get_launch_signups_today_count: { Args: never; Returns: number }
-      get_launch_signups_total: { Args: never; Returns: number }
+      get_launch_signups_today_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      get_launch_signups_total: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       get_product_like_count: { Args: { _product_id: string }; Returns: number }
       get_review_stats: {
         Args: { _product_id?: string }
@@ -437,7 +456,10 @@ export type Database = {
         Args: { _review_id: string }
         Returns: number
       }
-      increment_visitor_count_v2: { Args: never; Returns: number }
+      increment_visitor_count_v2: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
