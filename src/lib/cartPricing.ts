@@ -52,8 +52,9 @@ export function getCartLinePricing(lines: readonly CartLineCost[], productHandle
 
   return {
     total: { amount: fromCents(total), currencyCode: first.cost.totalAmount.currencyCode },
-    beforeDiscount: subtotal > total ? { amount: fromCents(subtotal), currencyCode: first.cost.subtotalAmount.currencyCode } : null,
-    discounts: freeAirPodsCase ? discounts.map(discount => ({ ...discount, title: 'AirPods Case gratis' })) : discounts,
+    beforeDiscount: !freeAirPodsCase && subtotal > total ? { amount: fromCents(subtotal), currencyCode: first.cost.subtotalAmount.currencyCode } : null,
+    discounts: freeAirPodsCase ? [] : discounts,
+    ...(freeAirPodsCase ? { freeGift: true } : {}),
   };
 }
 

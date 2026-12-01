@@ -2,7 +2,7 @@ import {useBlackWeekCatalog} from "@/hooks/useBlackWeekCatalog";
 import { PriceComparison } from "@/components/product/PriceComparison";
 import { useCartTotal } from "@/hooks/useCartTotal";
 import { chf, amount } from '@/lib/livePrice';
-import { BUNDLE_DISCOUNT_CODE, CASE_VARIANT_IDS, AIRPODS_VARIANT_IDS } from '@/components/matrix/matrixCommerce';
+import { CASE_VARIANT_IDS, AIRPODS_VARIANT_IDS } from '@/components/matrix/matrixCommerce';
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import HomeSection from "./HomeSection";
@@ -13,7 +13,7 @@ import "@/styles/home-social.css";
 export default function HomeSet() {
   const {active:blackWeek,matrix,airpods}=useBlackWeekCatalog();
   const mx=amount(matrix?.price), ap=amount(airpods?.price);
-  const setTotal = useCartTotal(blackWeek ? null : [{id:CASE_VARIANT_IDS["17pro"].cherry,quantity:1},{id:AIRPODS_VARIANT_IDS.cherry,quantity:1}], BUNDLE_DISCOUNT_CODE);
+  const setTotal = useCartTotal(blackWeek ? null : [{id:CASE_VARIANT_IDS["17pro"].cherry,quantity:1},{id:AIRPODS_VARIANT_IDS.cherry,quantity:1}]);
   return <HomeSection tone="black" id="set" className="home-set">
     <div className="home-set-layout">
       <Link to="/matrix" className="home-set-photo" aria-label="Set ansehen"><img src={photo900.url} srcSet={`${photo900.url} 900w, ${photoLarge.url} 952w`} sizes="(max-width: 1023px) 350px, 480px" width={952} height={1269} loading="lazy" decoding="async" alt="RAJ MATRIX Hülle und AirPods-Hülle in Cherry Carbon, in der Hand am See" /></Link>

@@ -52,7 +52,7 @@ export function useQuickBuy() {
         price: { amount: liveAmount ?? "0", currencyCode: "CHF" },
         quantity: 1,
         selectedOptions: [],
-      }, undefined, [
+      }, [
         { key: "RAJ Referenz", value: reference },
         { key: "Quelle", value: "raj.ch/nexus" },
       ]);

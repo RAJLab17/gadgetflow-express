@@ -1,6 +1,5 @@
 import { toast } from "sonner";
 import { getOriginCartAttributes } from "@/lib/attribution";
-import { blackWeekDiscountCodes } from '@/lib/blackWeek';
 import { cartLineUpdates } from '@/lib/cartPricing';
 
 import { SHOPIFY_STOREFRONT_URL, SHOPIFY_STOREFRONT_TOKEN } from './storefrontConfig';
@@ -134,7 +133,6 @@ const CART_QUERY = `
       id
       checkoutUrl
       totalQuantity
-      discountCodes { code applicable }
       cost { totalAmount { amount currencyCode } subtotalAmount { amount currencyCode } }
       discountAllocations { discountedAmount { amount currencyCode } ... on CartAutomaticDiscountAllocation { title } ... on CartCodeDiscountAllocation { code } }
       lines(first: 100) { edges { node { id quantity cost { totalAmount { amount currencyCode } subtotalAmount { amount currencyCode } } discountAllocations { discountedAmount { amount currencyCode } ... on CartAutomaticDiscountAllocation { title } ... on CartCodeDiscountAllocation { code } } merchandise { ... on ProductVariant { id title price { amount currencyCode } selectedOptions { name value } product { id title handle description featuredImage { url altText } } } } } } }
@@ -218,7 +216,6 @@ export interface CartItem {
 
 export async function createShopifyCart(
   item: CartItem,
-  discountCodes?: string[],
   attributes?: Array<{ key: string; value: string }>,
 ): Promise<{ cartId: string; checkoutUrl: string; lineId: string } | null> {
   let origin: Array<{ key: string; value: string }> = [];
@@ -229,8 +226,6 @@ export async function createShopifyCart(
 
   const attempt = async (extra: Array<{ key: string; value: string }>) => {
     const input: Record<string, unknown> = { lines: [{ quantity: item.quantity, merchandiseId: item.variantId }] };
-    const allowedCodes = blackWeekDiscountCodes(discountCodes);
-    if (allowedCodes?.length) input.discountCodes = allowedCodes;
     const all = [...(attributes ?? []), ...extra];
     if (all.length) input.attributes = all;
     const data = await storefrontApiRequest(CART_CREATE_MUTATION, { input });
@@ -326,13 +321,4 @@ export async function fetchProductVariantInfo(handle: string): Promise<ProductVa
     console.error('Failed to fetch product variant info:', error);
     return null;
   }
-}
-
-export async function clearBlackWeekBundleCodes(cartId: string) {
-  const current = await storefrontApiRequest(CART_QUERY, {id:cartId});
-  const codes: string[] = (current?.data?.cart?.discountCodes ?? []).map((c: {code:string})=>c.code);
-  const allowed = blackWeekDiscountCodes(codes);
-  if (allowed?.length === codes.length) return;
-  const result = await storefrontApiRequest(`mutation($id:ID!,$codes:[String!]!){cartDiscountCodesUpdate(cartId:$id,discountCodes:$codes){userErrors{message}}}`,{id:cartId,codes:allowed??[]});
-  if(result?.data?.cartDiscountCodesUpdate?.userErrors?.length) throw new Error('Rabattcodes konnten nicht entfernt werden');
 }

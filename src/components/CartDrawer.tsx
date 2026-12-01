@@ -108,7 +108,7 @@ export const CartDrawer = ({ triggerClassName }: { triggerClassName?: string } =
                           {variantLabel && <p className="text-xs text-[#c9b99a]/80 mt-1">{variantLabel}</p>}
                         </div>
                         <p className="text-sm font-semibold text-[#9b6b3f]">
-                          {pricing ? `${pricing.total.currencyCode} ${pricing.total.amount}` : '…'}
+                          {pricing ? (pricing.freeGift ? 'Gratis' : `${pricing.total.currencyCode} ${pricing.total.amount}`) : '…'}
                           {pricing?.beforeDiscount && <del className="ml-2 text-xs font-normal text-[#c9b99a]">{pricing.beforeDiscount.currencyCode} {pricing.beforeDiscount.amount}</del>}
                         </p>
                         {pricing?.discounts.map(discount => <p className="bw-cart-discount" key={discount.key}>{discount.title} · −{discount.currencyCode} {discount.amount}</p>)}
@@ -132,7 +132,7 @@ export const CartDrawer = ({ triggerClassName }: { triggerClassName?: string } =
                   })}
                 </div>
               </div>
-              {blackWeek && groupCartDiscounts(discounts).map(discount => <p key={discount.key} className="bw-cart-discount">{discount.title} · −{discount.currencyCode} {discount.amount}</p>)}
+              {blackWeek && groupCartDiscounts(discounts).filter(discount => !/airpods case gratis/i.test(discount.title)).map(discount => <p key={discount.key} className="bw-cart-discount">{discount.title} · −{discount.currencyCode} {discount.amount}</p>)}
               <div className="flex-shrink-0 space-y-4 pt-5 border-t border-[#2b2725] bg-[#0a0908]">
                 <div className="flex justify-between items-center">
                   <span className="text-[#c9b99a] text-sm">Gesamt</span>

@@ -1,9 +1,7 @@
 import { DiscountBadge } from "@/components/product/DiscountBadge";
 import {useBlackWeekCatalog,weekCartItem} from "@/hooks/useBlackWeekCatalog";
-import { useCartTotal } from "@/hooks/useCartTotal";
 import { PriceComparison } from "@/components/product/PriceComparison";
 import {useCartStore} from "@/stores/cartStore";
-import {blackWeekMatrixLines} from '@/lib/blackWeek';
 import { ProductCustomerPhotos } from "@/components/reviews/ProductReviewHighlights";
 import { useProductReviews } from "@/hooks/useProductReviews";
 import { holdReviewsUntilImage, releaseReviews } from "@/lib/reviewLoadGate";
@@ -41,9 +39,8 @@ import airpodsCherry from "@/assets/matrix/airpods-cherry-bolt.webp";
 import airpodsOnyx from "@/assets/matrix/airpods-onyx-original-bolt.webp";
 import {
   AIRPODS_VARIANT_IDS,
-  BUNDLE_DISCOUNT,
-  BUNDLE_DISCOUNT_CODE,
   CASE_VARIANT_IDS,
+  matrixPurchaseLines,
   MATRIX_DELIVERY_TEXT_NO_DATE,
 } from "@/components/matrix/matrixCommerce";
 import { airpodsThumbs, matrixDefaultGalleryRender, renderSizes } from "@/assets/matrix/responsiveRenders";
@@ -54,7 +51,7 @@ import MobileSelectionPreview from "@/components/product/MobileSelectionPreview"
 import MatrixGallery from '@/components/matrix/MatrixGallery';
 import MatrixEditorial from '@/components/matrix/MatrixEditorial';
 import { MATRIX_FAQ } from '@/components/matrix/matrixFaq';
-import { BLACK_FRIDAY_MODE, matrixUrlSelection } from '@/components/matrix/matrixConfig';
+import { matrixUrlSelection } from '@/components/matrix/matrixConfig';
 import { chf, chfShort, amount, fillPrices, comparisonAmount } from '@/lib/livePrice';
 import { verifiedMatrixReviews } from '@/components/matrix/MatrixReviews';
 import StarRating from '@/components/reviews/StarRating';
@@ -146,14 +143,6 @@ const AIRPODS_CASES: Record<string, AirpodsCase> = {
   onyx: { id: "onyx", name: "MATRIX AirPods 4 & 5 · Onyx Carbon", image: airpodsOnyx, thumb: airpodsThumbs.onyx, price: 35 },
 };
 
-/** Legacy analytics value; the visible price is quoted by Shopify. */
-const TWO_CASES_TOTAL = 99;
-const TWO_CASES_DISCOUNT_CODE = "MATRIX2";
-
-
-
-
-
 
 /* ── Visual: Produktrender (Gerät in Hülle) ───────────────────────────── */
 const RENDERS: Record<string, string> = {
@@ -208,7 +197,6 @@ const PREVIEW_IMAGES = Array.from(new Set(Object.values(RENDERS).map(src => rend
 const MatrixPage = () => {
   const {active:blackWeek,variants,nexus,matrix:liveMatrix} = useBlackWeekCatalog();
   const [freeCase,setFreeCase] = useState(true);
-  const [weekQuantity,setWeekQuantity] = useState(1);
   const [previewRevision, setPreviewRevision] = useState(0);
   const previewChange = () => setPreviewRevision(value => value + 1);
   useState(() => { holdReviewsUntilImage(); return null; });
@@ -222,11 +210,6 @@ const MatrixPage = () => {
   const [modelId, setModelId] = useState<ModelId | null>(initialSelection.model);
   const [deviceId, setDeviceId] = useState("silver");
   const [caseId, setCaseId] = useState(initialSelection.color);
-  const [airpodsSelected, setAirpodsSelected] = useState(false);
-  const [airpodsColorId, setAirpodsColorId] = useState<string | null>(null);
-  const [twoCasesSelected, setTwoCasesSelected] = useState(false);
-  const [secondModelId, setSecondModelId] = useState<ModelId | null>(null);
-  const [secondCaseId, setSecondCaseId] = useState<string | null>(null);
   const [isBuying, setIsBuying] = useState(false);
 
   const mainBuyRef = useRef<HTMLButtonElement>(null);
@@ -239,21 +222,13 @@ const MatrixPage = () => {
   );
   const device = finishes.find((f) => f.id === deviceId) ?? finishes[0];
   const caseFinish = CASE_FINISHES.find((c) => c.id === caseId) ?? CASE_FINISHES[0];
-  const airpodsCase = AIRPODS_CASES[airpodsColorId ?? caseFinish.id];
-  const secondModel = MODELS.find((m) => m.id === (secondModelId ?? modelId)) ?? model;
-  const secondCaseFinish = CASE_FINISHES.find((c) => c.id === (secondCaseId ?? caseId)) ?? caseFinish;
+  const airpodsCase = AIRPODS_CASES[caseFinish.id];
   const weekVariant = variants.find(v=>v.id===CASE_VARIANT_IDS[modelId??"17pro"]?.[caseId]);
   const liveSingle = amount(weekVariant?.price) ?? amount(liveMatrix?.price);
   const liveAp = amount(variants.find(v=>v.id===AIRPODS_VARIANT_IDS[airpodsCase.id])?.price);
   const singleVariant = weekVariant ?? liveMatrix;
   const comparison = comparisonAmount(singleVariant);
-  const phoneId = CASE_VARIANT_IDS[model.id]?.[caseId];
-  const podsId = AIRPODS_VARIANT_IDS[airpodsCase.id];
-  const secondId = CASE_VARIANT_IDS[secondModel.id]?.[secondCaseFinish.id];
-  const bundleLive = useCartTotal(!blackWeek && phoneId && podsId ? [{id:phoneId,quantity:1},{id:podsId,quantity:1}] : null, BUNDLE_DISCOUNT_CODE);
-  const twoLive = useCartTotal(!blackWeek && phoneId && secondId ? phoneId === secondId ? [{id:phoneId,quantity:2}] : [{id:phoneId,quantity:1},{id:secondId,quantity:1}] : null, TWO_CASES_DISCOUNT_CODE);
-  const addOnPrice = bundleLive !== null && liveSingle !== null ? bundleLive - liveSingle : null;
-  const currentTotal = blackWeek ? (weekVariant ? Number(weekVariant.price.amount)*weekQuantity : null) : twoCasesSelected ? twoLive : airpodsSelected ? bundleLive : liveSingle;
+  const currentTotal = liveSingle;
   const matrixDescription = `Schlanke MagSafe-Hülle mit echter Carbon-Oberfläche auf einer Polycarbonat-Hartschale für iPhone 17 Pro, 17 Pro Max, 18 Pro und 18 Pro Max. Qi2.2 Laden durch die Hülle, goldfarbene Aluminium-Knöpfe. ${liveMatrix ? `${chf(liveMatrix.price.amount)}, gratis Versand.` : 'Gratis Versand.'}`;
   const caseThumbSrc =
     RENDERS[`${model.gen}-${caseFinish.id}-${device.id}`] ??
@@ -275,7 +250,7 @@ const MatrixPage = () => {
         const phone=variants.find(v=>v.id===CASE_VARIANT_IDS[modelId]?.[caseId]);
         const pods=variants.find(v=>v.id===AIRPODS_VARIANT_IDS[caseId]);
         if(!phone || (freeCase&&!pods)) throw new Error("Produktdaten werden noch geladen");
-        const lines=blackWeekMatrixLines(phone.id,pods?.id??'',weekQuantity,freeCase);
+        const lines=matrixPurchaseLines(phone.id,pods?.id??'',1,freeCase);
         const items=lines.map(line=>{
           const variant=variants.find(v=>v.id===line.merchandiseId);
           if(!variant)throw new Error('Variante nicht verfügbar');
@@ -296,69 +271,43 @@ const MatrixPage = () => {
     try {
       const caseVariantId = CASE_VARIANT_IDS[modelId]?.[caseId];
       if (!caseVariantId) { fail("Diese Variante ist derzeit nicht verfügbar."); return; }
-
-      if (twoCasesSelected) {
-        const secondVariantId = CASE_VARIANT_IDS[secondModel.id]?.[secondCaseFinish.id];
-        if (!secondVariantId) { fail("Die zweite Hülle ist derzeit nicht verfügbar."); return; }
-        const items = [
-          { item_id: caseVariantId, item_name: "RAJ MATRIX Case", item_variant: `${model.name} / ${caseFinish.name}`, price: TWO_CASES_TOTAL / 2 },
-          { item_id: secondVariantId, item_name: "RAJ MATRIX Case", item_variant: `${secondModel.name} / ${secondCaseFinish.name}`, price: TWO_CASES_TOTAL / 2 },
-        ];
-        trackAddToCart(items);
-        trackBeginCheckout(items);
-        const reference = makeOrderReference();
-        const product = { node: { id: "", title: "MATRIX Case", description: "", handle: "raj-matrix-case", priceRange: { minVariantPrice: { amount: String(caseFinish.price), currencyCode: "CHF" } }, images: { edges: [] }, variants: { edges: [] }, options: [] } };
-        const identical = secondVariantId === caseVariantId;
-        const first: CartItem = { lineId: null, product, variantId: caseVariantId, variantTitle: `${model.name} / ${caseFinish.name}`, price: { amount: String(caseFinish.price), currencyCode: "CHF" }, quantity: identical ? 2 : 1, selectedOptions: [{ name: "Modell", value: model.name }, { name: "Finish", value: caseFinish.name }] };
-        const cart = await createShopifyCart(first, [TWO_CASES_DISCOUNT_CODE], [{ key: "RAJ Referenz", value: reference }, { key: "Quelle", value: "raj.ch/matrix" }]);
-        if (!cart) { fail("Der Warenkorb konnte nicht erstellt werden. Bitte versuche es erneut."); return; }
-        if (!identical) {
-          const second: CartItem = { ...first, variantId: secondVariantId, variantTitle: `${secondModel.name} / ${secondCaseFinish.name}`, quantity: 1, selectedOptions: [{ name: "Modell", value: secondModel.name }, { name: "Finish", value: secondCaseFinish.name }] };
-          const added = await addLineToShopifyCart(cart.cartId, second);
-          if (!added.success) { fail("Die zweite Hülle konnte nicht hinzugefügt werden. Bitte versuche es erneut."); return; }
-          if (added.checkoutUrl) cart.checkoutUrl = added.checkoutUrl;
-        }
-        trackCheckout({ cartId: cart.cartId, reference, summary: `2× MATRIX Case: ${model.name} · ${caseFinish.name} + ${secondModel.name} · ${secondCaseFinish.name}`, total: chf(twoLive), startedAt: Date.now() });
-        goToCheckout(checkoutTab, cart.checkoutUrl);
-        return;
-      }
+      if (!singleVariant || (freeCase && liveAp === null)) { fail("Produktdaten werden noch geladen."); return; }
 
       const trackedItems = [
-        { item_id: caseVariantId, item_name: "RAJ MATRIX Case", item_variant: `${model.name} / ${caseFinish.name}`, price: caseFinish.price },
-        ...(airpodsSelected && AIRPODS_VARIANT_IDS[airpodsCase.id]
-          ? [{ item_id: AIRPODS_VARIANT_IDS[airpodsCase.id], item_name: "RAJ MATRIX AirPods 4 & 5 Case", item_variant: airpodsCase.name, price: airpodsCase.price - BUNDLE_DISCOUNT }]
+        { item_id: caseVariantId, item_name: "RAJ MATRIX Case", item_variant: `${model.name} / ${caseFinish.name}`, price: Number(singleVariant.price.amount) },
+        ...(freeCase
+          ? [{ item_id: AIRPODS_VARIANT_IDS[airpodsCase.id], item_name: "RAJ MATRIX AirPods 4 & 5 Case", item_variant: airpodsCase.name, price: 0 }]
           : []),
       ];
       trackAddToCart(trackedItems);
       trackBeginCheckout(trackedItems);
 
       const reference = makeOrderReference();
-      const dummyProduct = { node: { id: "", title: "MATRIX Case", description: "", handle: "raj-matrix-case", priceRange: { minVariantPrice: { amount: String(caseFinish.price), currencyCode: "CHF" } }, images: { edges: [] }, variants: { edges: [] }, options: [] } };
-      const caseItem: CartItem = { lineId: null, product: dummyProduct, variantId: caseVariantId, variantTitle: `${model.name} / ${caseFinish.name}`, price: { amount: String(caseFinish.price), currencyCode: "CHF" }, quantity: 1, selectedOptions: [{ name: "Modell", value: model.name }, { name: "Finish", value: caseFinish.name }] };
+      const dummyProduct = { node: { id: "", title: "MATRIX Case", description: "", handle: "raj-matrix-case", priceRange: { minVariantPrice: singleVariant.price }, images: { edges: [] }, variants: { edges: [] }, options: [] } };
+      const caseItem: CartItem = { lineId: null, product: dummyProduct, variantId: caseVariantId, variantTitle: `${model.name} / ${caseFinish.name}`, price: singleVariant.price, quantity: 1, selectedOptions: [{ name: "Modell", value: model.name }, { name: "Finish", value: caseFinish.name }] };
 
       const cart = await createShopifyCart(
         caseItem,
-        airpodsSelected ? [BUNDLE_DISCOUNT_CODE] : undefined,
         [{ key: "RAJ Referenz", value: reference }, { key: "Quelle", value: "raj.ch/matrix" }],
       );
       if (!cart) { fail("Der Warenkorb konnte nicht erstellt werden. Bitte versuche es erneut."); return; }
 
-      if (airpodsSelected) {
+      if (freeCase) {
         const apVariantId = AIRPODS_VARIANT_IDS[airpodsCase.id];
         if (!apVariantId) { fail("Das gewählte AirPods Case ist derzeit nicht verfügbar."); return; }
-        const apItem: CartItem = { lineId: null, product: { ...dummyProduct, node: { ...dummyProduct.node, title: "MATRIX AirPods 4 & 5 Case", handle: "raj-matrix-airpods-4-case" } }, variantId: apVariantId, variantTitle: airpodsCase.name, price: { amount: String(airpodsCase.price), currencyCode: "CHF" }, quantity: 1, selectedOptions: [{ name: "Finish", value: airpodsCase.name }] };
+        const apItem: CartItem = { lineId: null, product: { ...dummyProduct, node: { ...dummyProduct.node, title: "MATRIX AirPods 4 & 5 Case", handle: "raj-matrix-airpods-4-case", priceRange: { minVariantPrice: { amount: String(liveAp), currencyCode: "CHF" } } } }, variantId: apVariantId, variantTitle: airpodsCase.name, price: { amount: String(liveAp), currencyCode: "CHF" }, quantity: 1, selectedOptions: [{ name: "Finish", value: airpodsCase.name }] };
         const added = await addLineToShopifyCart(cart.cartId, apItem);
-        if (!added.success) { fail("Das AirPods Case konnte nicht zum Bundle hinzugefügt werden. Bitte versuche es erneut."); return; }
+        if (!added.success) { fail("Das AirPods Case konnte nicht zum Set hinzugefügt werden. Bitte versuche es erneut."); return; }
         if (added.checkoutUrl) cart.checkoutUrl = added.checkoutUrl;
       }
 
       trackCheckout({
         cartId: cart.cartId,
         reference,
-        summary: airpodsSelected
+        summary: freeCase
           ? `MATRIX Case ${model.name} · ${caseFinish.name} + AirPods 4 & 5 Case ${airpodsCase.name}`
           : `MATRIX Case ${model.name} · ${caseFinish.name}`,
-        total: chf(airpodsSelected ? bundleLive : liveSingle),
+        total: chf(currentTotal),
         startedAt: Date.now(),
       });
 
@@ -369,7 +318,7 @@ const MatrixPage = () => {
     } finally {
       setIsBuying(false);
     }
-  }, [blackWeek, variants, freeCase, weekQuantity, isBuying, modelId, caseId, caseFinish, model, airpodsSelected, airpodsCase, bundleLive, liveSingle, twoLive, trackCheckout, twoCasesSelected, secondModel, secondCaseFinish]);
+  }, [blackWeek, variants, freeCase, isBuying, modelId, caseId, caseFinish, model, airpodsCase, singleVariant, liveAp, currentTotal, trackCheckout]);
 
 
   const selectModel = (id: ModelId) => {
@@ -450,20 +399,18 @@ const MatrixPage = () => {
           <section className="mx-purchase">
             <MatrixGallery src={gallerySrc} finish={caseId} alt={galleryAlt} onFirstLoad={warmVariantImages}/>
             <div className="mx-options">
-              <div>{blackWeek && <p className="bw-product-label">Black Week · {chfShort(liveSingle).replace(/\.–$/, "")}<PriceComparison product={singleVariant} format={value=>chfShort(value).replace(/\.–$/, "")}/> + AirPods Case gratis</p>}<div className="mx-heading"><div><h1>MATRIX</h1><p className="mx-subtitle">MagSafe Hülle aus echtem Carbon</p></div><div className="mx-price"><span className="discount-price">{chf(currentTotal)}{(blackWeek ? weekQuantity === 1 : !airpodsSelected && !twoCasesSelected)&&<DiscountBadge product={singleVariant}/>}</span>{blackWeek&&freeCase&&<small className="bw-price-note">inkl. AirPods Case gratis</small>}{comparison !== null && (blackWeek ? weekQuantity === 1 : !airpodsSelected && !twoCasesSelected) && <small className="bw-price-note"><PriceComparison product={singleVariant}/></small>}</div></div>
+              <div>{blackWeek && <p className="bw-product-label">Black Week · {chfShort(liveSingle).replace(/\.–$/, "")} + AirPods Case gratis</p>}<div className="mx-heading"><div><h1>MATRIX</h1><p className="mx-subtitle">MagSafe Hülle aus echtem Carbon</p></div><div className="mx-price"><span className="discount-price">{chf(currentTotal)}<DiscountBadge product={singleVariant}/></span><small className="bw-price-note">AirPods Case im Wert von {chf(liveAp)} gratis dazu, für AirPods 4 und 5</small>{comparison !== null && <small className="bw-price-note"><PriceComparison product={singleVariant}/></small>}</div></div>
                 {verifiedMatrixReviews(productReviews).length > 0 && <Button asChild variant="link" className="mx-rating"><a href="#bewertungen"><StarRating readOnly size={14} value={Math.round(verifiedMatrixReviews(productReviews).reduce((s,r)=>s+r.rating,0)/verifiedMatrixReviews(productReviews).length)}/><span>{(verifiedMatrixReviews(productReviews).reduce((s,r)=>s+r.rating,0)/verifiedMatrixReviews(productReviews).length).toFixed(1)} · {verifiedMatrixReviews(productReviews).length} Bewertungen</span></a></Button>}
               </div>
               <div className="mx-photos"><ProductCustomerPhotos productId="matrix" /></div>
               <ul className="mx-points">{[{Icon:Layers,text:'Echte Carbon-Oberfläche, matt und griffig'},{Icon:Sparkles,text:'Goldene Tasten und Kameraring aus eloxiertem Aluminium'},{Icon:Magnet,text:'Kompatibel mit MagSafe und Qi2.2, bis zu 25 W'}].map(({Icon,text})=><li key={text}><Icon strokeWidth={1.5}/><span>{text}</span></li>)}</ul>
               <div ref={modelPickerRef} className={`mx-models ${modelError ? 'is-invalid' : ''}`}><p className="mx-model-label">{modelId ? `Dein iPhone · ${model.name}` : 'Welches iPhone hast du?'}</p><div className="mx-model-grid">{MODELS.map(m=><Button key={m.id} variant="outline" className="mx-model-button" aria-pressed={modelId===m.id} onClick={()=>selectModel(m.id)}>{m.name}</Button>)}</div>{modelError && <p role="alert" className="mx-model-error">Bitte wähle zuerst dein iPhone-Modell</p>}</div>
-              <div className="mx-colors"><div><p className="mx-color-label">Hülle · {caseFinish.name}</p><div className="mx-swatches">{CASE_FINISHES.map(c=><Button key={c.id} variant="ghost" className="mx-swatch" aria-label={c.name} aria-pressed={caseId===c.id} onClick={()=>{if(caseId!==c.id)previewChange();setCaseId(c.id);setAirpodsColorId(null);}}><span className={`mx-swatch-dot mx-swatch-${c.id}`}/></Button>)}</div></div><div><p className="mx-color-label mx-preview-label">Vorschau in deiner iPhone-Farbe · {modelId?device.name:<span className="mx-preview-hint">Erst Modell wählen</span>}</p><div className="mx-swatches">{modelId?finishes.map(f=><Button key={f.id} variant="ghost" className="mx-swatch" aria-label={f.name} aria-pressed={device.id===f.id} onClick={()=>{if(device.id!==f.id)previewChange();setDeviceId(f.id);}}><span className={`mx-swatch-dot mx-swatch-${f.id}`}/></Button>):[0,1,2].map(i=><span key={i} className="mx-swatch mx-swatch-disabled" role="button" aria-disabled="true" aria-label="iPhone-Farbe: erst Modell wählen"><span className="mx-swatch-dot mx-swatch-placeholder"/></span>)}</div></div></div>
-              {blackWeek ? <div className="mx-bundles"><label className="mx-airpods"><Checkbox aria-label="AirPods Case gratis dazu" checked={freeCase} onCheckedChange={v=>setFreeCase(v===true)}/><img src={AIRPODS_CASES[caseId].thumb} alt={`AirPods Case ${caseFinish.name}`} width={40} height={48} loading="lazy"/><span className="mx-airpods-text"><strong>AirPods Case gratis dazu · im Wert von {chf(liveAp)}</strong><small>AirPods 4 und 5 · {caseFinish.name}</small></span></label><div className="bw-choice-grid">{[1,2].map(q=><Button key={q} variant="outline" aria-pressed={weekQuantity===q} onClick={()=>setWeekQuantity(q)}>{q===1?"1 Hülle":"2 Hüllen"}</Button>)}</div></div> : <div className="mx-bundles"><label className="mx-airpods"><Checkbox aria-label="Passendes AirPods Case dazu" checked={airpodsSelected} onCheckedChange={checked=>{setAirpodsSelected(checked===true);setTwoCasesSelected(false);setAirpodsColorId(null);}}/><img src={airpodsCase.thumb} alt={`AirPods Case ${caseFinish.name}`} width={40} height={48} loading="lazy"/><span className="mx-airpods-text"><strong>Passendes AirPods Case dazu</strong><small>AirPods 4 und 5 · {caseFinish.name}</small></span><span className="mx-addon-price">{addOnPrice === null ? "…" : `+ ${chf(addOnPrice)}`}</span></label>
-                <Button variant={BLACK_FRIDAY_MODE ? 'outline' : 'link'} className={BLACK_FRIDAY_MODE ? 'mx-bf' : 'mx-two-link'} aria-pressed={twoCasesSelected} onClick={()=>{setTwoCasesSelected(!twoCasesSelected);setAirpodsSelected(false);if(!twoCasesSelected){setSecondModelId(modelId);setSecondCaseId(caseId);}}}>{BLACK_FRIDAY_MODE ? <><span><span className="mx-bf-badge">BLACK FRIDAY</span>2 Hüllen für {chf(twoLive)}<small>Eine für dich, eine für deine Liebsten</small></span></> : <span>Zwei Hüllen? {chf(twoLive)} ›</span>}</Button>
-                {twoCasesSelected && <div className="mx-second"><p className="mx-second-label">Zweite Hülle</p><div className="mx-model-grid">{MODELS.map(m=><Button key={m.id} variant="outline" className="mx-model-button" aria-pressed={secondModel.id===m.id} onClick={()=>setSecondModelId(m.id)}>{m.name}</Button>)}</div><div className="mx-second-colors">{CASE_FINISHES.map(c=><Button key={c.id} variant="outline" aria-pressed={secondCaseFinish.id===c.id} onClick={()=>setSecondCaseId(c.id)}>{c.name}</Button>)}</div></div>}
-              </div>}
+              <div className="mx-colors"><div><p className="mx-color-label">Hülle · {caseFinish.name}</p><div className="mx-swatches">{CASE_FINISHES.map(c=><Button key={c.id} variant="ghost" className="mx-swatch" aria-label={c.name} aria-pressed={caseId===c.id} onClick={()=>{if(caseId!==c.id)previewChange();setCaseId(c.id);}}><span className={`mx-swatch-dot mx-swatch-${c.id}`}/></Button>)}</div></div><div><p className="mx-color-label mx-preview-label">Vorschau in deiner iPhone-Farbe · {modelId?device.name:<span className="mx-preview-hint">Erst Modell wählen</span>}</p><div className="mx-swatches">{modelId?finishes.map(f=><Button key={f.id} variant="ghost" className="mx-swatch" aria-label={f.name} aria-pressed={device.id===f.id} onClick={()=>{if(device.id!==f.id)previewChange();setDeviceId(f.id);}}><span className={`mx-swatch-dot mx-swatch-${f.id}`}/></Button>):[0,1,2].map(i=><span key={i} className="mx-swatch mx-swatch-disabled" role="button" aria-disabled="true" aria-label="iPhone-Farbe: erst Modell wählen"><span className="mx-swatch-dot mx-swatch-placeholder"/></span>)}</div></div></div>
+              <div className="mx-bundles"><label className="mx-airpods"><Checkbox aria-label="AirPods Case gratis dazu (für AirPods 4 und 5)" checked={freeCase} onCheckedChange={v=>setFreeCase(v===true)}/><img src={airpodsCase.thumb} alt={`AirPods Case ${caseFinish.name}`} width={40} height={48} loading="lazy"/><span className="mx-airpods-text"><strong>AirPods Case gratis dazu (für AirPods 4 und 5)</strong><small>{caseFinish.name} · gleiche Farbe wie die Hülle</small></span></label></div>
+
               {confirmed && <div className="mx-notice"><Button variant="ghost" size="icon" aria-label="Bestätigung schliessen" onClick={dismissOrder}><X size={16}/></Button><p>Bestellung eingegangen</p><p>{confirmed.summary} · {confirmed.total}</p></div>}
               {pending && !confirmed && <div className="mx-notice"><Button variant="ghost" size="icon" aria-label="Hinweis schliessen" onClick={dismissPending}><X size={16}/></Button><p>Checkout läuft</p></div>}
-              <Button ref={mainBuyRef} className="mx-buy" onClick={handleBuy} disabled={isBuying||(blackWeek&&!weekVariant)||(!blackWeek&&modelId!==null&&currentTotal===null)}>{isBuying ? <Loader2 className="animate-spin" size={18}/> : `Jetzt kaufen · ${chf(currentTotal)}`}</Button>
+              <Button ref={mainBuyRef} className="mx-buy" onClick={handleBuy} disabled={isBuying||(modelId!==null&&(currentTotal===null||(freeCase&&liveAp===null)))}>{isBuying ? <Loader2 className="animate-spin" size={18}/> : `Jetzt kaufen · ${chf(currentTotal)}${freeCase ? ' · Case gratis' : ''}`}</Button>
               {blackWeek&&<div className="bw-upsell"><span>NEXUS 3-in-1 dazu: <span className="discount-price">{chf(nexus?.price.amount)}<DiscountBadge product={nexus}/></span><PriceComparison product={nexus}/></span><Button variant="outline" disabled={!nexus||isBuying} onClick={async()=>{if(!nexus)return;setIsBuying(true);try{await useCartStore.getState().addOffer([weekCartItem(nexus)]);}catch{toast.error("NEXUS konnte nicht hinzugefügt werden.");}finally{setIsBuying(false);}}}>Hinzufügen</Button></div>}
               <div className="mx-payment"><span><LockKeyhole size={11}/> Sichere Zahlung</span>{['TWINT','Klarna','Apple Pay','Visa','Mastercard'].map(p=><b key={p}>{p}</b>)}</div>
               <div className="mx-trust">{[{Icon:Truck,text:'Gratis Versand, 2 bis 3 Tage'},{Icon:RotateCcw,text:'30 Tage gratis Rückgabe'},{Icon:MapPin,text:'Support aus der Schweiz'},{Icon:PencilRuler,text:'Gestaltet in der Schweiz'}].map(({Icon,text})=><div key={text}><Icon strokeWidth={1.5}/><span>{text}</span></div>)}</div>
@@ -473,7 +420,7 @@ const MatrixPage = () => {
         </main>
         <Footer/>
         <MobileSelectionPreview gallerySelector=".mx-gallery-frame" revision={previewRevision} image={renderSizes.get(caseThumbSrc)?.thumb ?? caseThumbSrc} label={`${caseId === "cherry" ? "Cherry" : "Onyx"} · ${device.name}`} announcement={`${caseFinish.name} auf iPhone ${device.name}${modelId ? ` · ${model.name}` : ""}`} preloadImages={PREVIEW_IMAGES}/>
-        <MobileProductBuyBar mainBuyRef={mainBuyRef} name={`MATRIX · ${caseId === 'cherry' ? 'Cherry' : 'Onyx'}`} image={renderSizes.get(caseThumbSrc)?.thumb ?? caseThumbSrc} imageAlt={`MATRIX ${caseFinish.name} · ${model.name} · ${device.name}`} price={currentTotal} discountProduct={(blackWeek ? weekQuantity === 1 : !airpodsSelected && !twoCasesSelected)?singleVariant:undefined} busy={isBuying}/>
+        <MobileProductBuyBar mainBuyRef={mainBuyRef} name={`MATRIX · ${caseId === 'cherry' ? 'Cherry' : 'Onyx'}`} image={renderSizes.get(caseThumbSrc)?.thumb ?? caseThumbSrc} imageAlt={`MATRIX ${caseFinish.name} · ${model.name} · ${device.name}`} price={currentTotal} discountProduct={singleVariant} busy={isBuying}/>
       </div>
     </>
   );

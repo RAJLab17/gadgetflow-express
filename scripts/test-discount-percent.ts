@@ -6,8 +6,8 @@ const product = (price: string, comparison?: string) => ({ price: { amount: pric
 test('NEXUS CHF 89/99 rounds down to 10 percent', () => {
   expect(discountPercent(product('89', '99'))).toBe(10);
 });
-test('MATRIX CHF 49/59 rounds down to 16 percent, never 17', () => {
-  expect(discountPercent(product('49', '59'))).toBe(16);
+test('MATRIX CHF 59 without compareAtPrice has no percentage', () => {
+  expect(discountPercent(product('59'))).toBeNull();
 });
 test('AirPods CHF 35 without compareAtPrice has no percentage', () => {
   expect(discountPercent(product('35'))).toBeNull();

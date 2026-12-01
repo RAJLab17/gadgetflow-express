@@ -45,7 +45,7 @@ const SECTIONS: { q: string; a: string; faq: boolean }[] = [
   },
   {
     q: "Was kostet die RAJ MATRIX und wie schnell ist sie da?",
-    a: "{{MATRIX_PRICE}} Die aktuellen Preise für zwei Hüllen und das Set mit AirPods Case findest du auf der Produktseite. Der Versand innerhalb der Schweiz ist kostenlos, und die aktuelle Lieferzeit siehst du direkt auf der Produktseite. Gefällt dir die Hülle nicht, kannst du sie innerhalb von 30 Tagen zurückgeben, auch wenn du sie ausprobiert hast. Sie sollte einfach keine Gebrauchsspuren haben und in der Originalverpackung zurückkommen. Bezahlen kannst du mit TWINT, Apple Pay oder Karte.",
+    a: "{{MATRIX_PRICE}} Das passende AirPods Case für AirPods 4 und 5 ist gratis dazu. Der Versand innerhalb der Schweiz ist kostenlos, und die aktuelle Lieferzeit siehst du direkt auf der Produktseite. Gefällt dir die Hülle nicht, kannst du sie innerhalb von 30 Tagen zurückgeben, auch wenn du sie ausprobiert hast. Sie sollte einfach keine Gebrauchsspuren haben und in der Originalverpackung zurückkommen. Bezahlen kannst du mit TWINT, Apple Pay oder Karte.",
     faq: true,
   },
   {

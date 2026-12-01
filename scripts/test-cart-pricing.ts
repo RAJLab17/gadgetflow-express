@@ -4,7 +4,7 @@ import { cartLineUpdates, getCartLinePricing, groupCartDiscounts, type CartLineC
 const money = (amount: string) => ({ amount, currencyCode: 'CHF' });
 const allocation = (title: string, amount: string) => ({ title, discountedAmount: money(amount) });
 const nexus = 'Black Week: 2. NEXUS CHF 20 günstiger';
-const freeCase = 'Black Week: AirPods Case gratis zur MATRIX';
+const freeCase = 'AirPods Case gratis zur MATRIX';
 const line = (total: string, subtotal: string, discountAllocations: CartLineCost['discountAllocations'] = [], quantity = 1): CartLineCost => ({
   id: total, quantity, cost: { totalAmount: money(total), subtotalAmount: money(subtotal) }, discountAllocations, merchandise: { id: 'variant' },
 });
@@ -25,8 +25,8 @@ test('allocations with equal titles are added, zero allocations are omitted, and
 
 test.each([['59', '35', 1], ['118', '70', 2]] as const)('MATRIX line CHF %s and free AirPods discount CHF %s', (matrix, airpods, quantity) => {
   expect(getCartLinePricing([line(matrix, matrix, [allocation(freeCase, '0')], quantity)], 'matrix')).toEqual({ total: money(`${matrix}.00`), beforeDiscount: null, discounts: [] });
-  expect(getCartLinePricing([line('0', airpods, [allocation(freeCase, '0'), allocation(freeCase, airpods)], quantity)], 'matrix-airpods')).toMatchObject({
-    total: money('0.00'), beforeDiscount: money(`${airpods}.00`), discounts: [{ title: 'AirPods Case gratis', amount: `${airpods}.00` }],
+  expect(getCartLinePricing([line('0', airpods, [allocation(freeCase, '0'), allocation(freeCase, airpods)], quantity)], 'matrix-airpods')).toEqual({
+    total: money('0.00'), beforeDiscount: null, discounts: [], freeGift: true,
   });
 });
 

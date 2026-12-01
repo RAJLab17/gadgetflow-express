@@ -8,10 +8,10 @@ import payKlarna from "@/assets/payments/klarna.svg";
 
 /** Shared between /matrix and /airpods-case so both product pages always match. */
 
-/** Rabatt, wenn iPhone-Hülle und AirPods-Hülle zusammen gekauft werden. */
-export const BUNDLE_DISCOUNT = 15;
-/** Shopify Rabattcode, der den Bundle-Rabatt im Checkout anwendet. */
-export const BUNDLE_DISCOUNT_CODE = "MATRIXBUNDLE";
+/** Dauerhaftes Angebot: Shopify rabattiert das passende Case automatisch. */
+export function matrixPurchaseLines(phoneId: string, caseId: string, quantity: number, includeCase: boolean) {
+  return [{ merchandiseId: phoneId, quantity }, ...(includeCase ? [{ merchandiseId: caseId, quantity }] : [])];
+}
 /** Lieferhinweis unter dem Kaufbutton und in der FAQ. */
 export const MATRIX_DELIVERY_TEXT = "Lieferung in 2–3 Werktagen";
 /** Lieferhinweis auf /matrix: nur die Lieferzeit, ohne Startdatum. */

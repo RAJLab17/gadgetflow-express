@@ -10,7 +10,6 @@ import {
   storefrontApiRequest,
   CART_QUERY,
   normalizeCheckoutUrl,
-  clearBlackWeekBundleCodes,
 } from '@/lib/shopify';
 
 export type { CartItem, ShopifyProduct };
@@ -47,8 +46,6 @@ export const useCartStore = create<CartStore>()(
       items: [],
       shopifyTotal: null, lineCosts: [], discounts: [],
       addOffer: async (items) => {
-        const existing = get().cartId;
-        if(existing) await clearBlackWeekBundleCodes(existing);
         for(const item of items) {
           const previousQuantity=get().items.find(i=>i.variantId===item.variantId)?.quantity??0;
           await get().addItem(item);
@@ -158,7 +155,6 @@ export const useCartStore = create<CartStore>()(
         if (!cartId || isSyncing) return;
         set({ isSyncing: true });
         try {
-          if(isBlackWeek()) await clearBlackWeekBundleCodes(cartId);
           const data = await storefrontApiRequest(CART_QUERY, { id: cartId });
           if (!data) return;
           const cart = data?.data?.cart;
