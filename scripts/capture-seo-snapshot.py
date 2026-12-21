@@ -25,7 +25,7 @@ if len(sys.argv) > 1:
     paths = sys.argv[1:]  # explicit paths (may include non-sitemap duplicates)
 
 PRODUCT_ROUTES = {'/nexus', '/matrix', '/airpods-case'}
-PRICE_COPY_ROUTES = PRODUCT_ROUTES | {'/', '/shop', '/launch', '/prelaunch', '/produkte'}
+PRICE_COPY_ROUTES = PRODUCT_ROUTES | {'/', '/launch', '/prelaunch', '/produkte'}
 
 def price_free_snapshot(out):
     """Source captures are templates, never a cache of Shopify prices.

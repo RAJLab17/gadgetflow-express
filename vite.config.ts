@@ -1,7 +1,7 @@
 import { defineConfig, type PluginOption } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { loadSnapshot, normalizeRoute, renderRouteHtml } from "./scripts/prerender";
+import { loadSnapshot, normalizeRoute, renderRetiredHtml, renderRouteHtml, RETIRED_ROUTES } from "./scripts/prerender";
 import { fetchSeoPrices, refreshSnapshotPrices } from './scripts/seo-product-pricing';
 import { componentTagger } from "lovable-tagger";
 // @ts-expect-error - .mjs script without type declarations
@@ -104,6 +104,8 @@ const prerenderPlugin = (): PluginOption => {
       async handler(html, ctx) {
         if (!ctx.server) return html;
         const route = normalizeRoute(ctx.originalUrl);
+        const retired = renderRetiredHtml(route);
+        if (retired) return retired;
         const snap = refreshSnapshotPrices(loadSnapshot(__dirname), await fetchSeoPrices())[route];
         return withShell(snap ? renderRouteHtml(html, snap) : html, route);
       },
@@ -129,6 +131,12 @@ const prerenderPlugin = (): PluginOption => {
         };
         walk(matrixChunk.fileName);
         routeChunkPreloads["/matrix"] = [...files].map((f) => `<link rel="modulepreload" crossorigin href="/${f}">`).join("");
+      }
+      for (const route of Object.keys(RETIRED_ROUTES)) {
+        const rel = route.replace(/^\//, "");
+        const source = renderRetiredHtml(route)!;
+        this.emitFile({ type: "asset", fileName: `${rel}/index.html`, source });
+        this.emitFile({ type: "asset", fileName: `${rel}.html`, source });
       }
       for (const [route, snap] of Object.entries(snapshot)) {
         let html = withShell(renderRouteHtml(base, snap), route);

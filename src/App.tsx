@@ -14,7 +14,6 @@ import RouteTracker from "./components/RouteTracker";
 
 const LaunchPage = lazy(() => import("./pages/LaunchPage"));
 const Index = lazy(() => import("./pages/Index"));
-const ShopPreview = lazy(() => import("./pages/ShopPreview"));
 const NexusPage = lazy(() => import("./pages/NexusPage"));
 const ApexPage = lazy(() => import("./pages/ApexPage"));
 const MatrixPage = lazy(() => import("./pages/MatrixPage"));
@@ -80,7 +79,7 @@ const App = () => (
               <ScrollToTop />
               <Routes>
                 <Route path="/" element={<Index />} />
-                <Route path="/shop" element={<ShopPreview />} />
+                <Route path="/shop" element={<Navigate to="/nexus" replace />} />
                 <Route path="/nexus" element={<NexusPage />} />
                 <Route path="/apex" element={<ApexPage />} />
                 <Route path="/auto" element={<ApexPage />} />

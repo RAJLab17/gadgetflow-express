@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { productOfferPricing, faqOfferText } from '../src/lib/productOffer';
 import { fetchSeoPrices, refreshSnapshotPrices } from './seo-product-pricing';
-import { loadSnapshot, renderRouteHtml, normalizeRoute } from './prerender';
+import { loadSnapshot, renderRouteHtml, normalizeRoute, renderRetiredHtml } from './prerender';
 assert.equal(normalizeRoute('/index.html'), '/', 'Internal homepage path gets the homepage crawler snapshot');
 const variant = (price: string, was?: string) => ({price: {amount: price, currencyCode: 'CHF'}, compareAtPrice: was ? {amount: was, currencyCode: 'CHF'} : null});
 assert.equal(productOfferPricing(undefined), null, 'No Product until Shopify responds');
@@ -37,5 +37,12 @@ for (const route of ['/nexus', '/matrix']) {
   assert.ok(!JSON.stringify(refreshed[route]).includes('_FAQ_PRICE}}'), 'No unfilled FAQ template');
 }
 assert.equal(snapshot['/shop'], undefined, 'No old shop crawler page');
+const shopHtml = renderRetiredHtml('/shop')!;
+assert.ok(shopHtml.includes('<meta http-equiv="refresh" content="0; url=/nexus" />'), '/shop refreshes to /nexus immediately');
+assert.ok(shopHtml.includes('<link rel="canonical" href="https://raj.ch/nexus" />') && shopHtml.includes('content="noindex, follow"'), '/shop is noindex with NEXUS canonical');
+assert.ok(!shopHtml.includes('ld+json') && !shopHtml.includes('<script'), '/shop has no JSON-LD or scripts');
+assert.equal(shopHtml.replace(/<head>[\s\S]*<\/head>/, '').replace(/<[^>]+>/g, '').trim(), 'RAJ NEXUS ansehen', '/shop body is only the link');
+const retiredClaims = /90 Minuten|ca\. 90|1,5 Stunden|5x schneller|LAUNCH IN|Menschen haben/i;
+assert.ok(!retiredClaims.test(JSON.stringify(snapshot)), 'No retired charging-time or launch claims in crawler HTML');
 assert.throws(()=>refreshSnapshotPrices(snapshot, {}), /price missing/, 'Publication cannot fall back to stale prices');
 console.log('Product offer rules and live publication pricing passed (99.00 / 59.00 / 35.00)');

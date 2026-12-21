@@ -45,6 +45,34 @@ export function loadSnapshot(root: string): Record<string, RouteSnapshot> {
   }
 }
 
+/**
+ * Retired routes: hosting has no HTTP 301, so crawlers get a standalone
+ * noindex page that refreshes to the replacement. No app bundle, no JSON-LD.
+ */
+export const RETIRED_ROUTES: Record<string, { to: string; label: string }> = {
+  "/shop": { to: "/nexus", label: "RAJ NEXUS ansehen" },
+};
+
+export function renderRetiredHtml(route: string): string | null {
+  const r = RETIRED_ROUTES[route];
+  if (!r) return null;
+  return `<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAJ NEXUS</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://raj.ch${r.to}" />
+    <meta http-equiv="refresh" content="0; url=${r.to}" />
+  </head>
+  <body>
+    <a href="${r.to}">${r.label}</a>
+  </body>
+</html>
+`;
+}
+
 export function normalizeRoute(url: string | undefined): string {
   const p = (url || "/").split(/[?#]/)[0] || "/";
   return p === "/index.html" ? "/" : p.length > 1 ? p.replace(/\/+$/, "") : "/";
