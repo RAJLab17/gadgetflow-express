@@ -68,8 +68,8 @@ const BlogPage = () => {
               >
                 <ArrowRight className="w-4 h-4 mt-1 shrink-0 text-primary" />
                 <span>
-                  3-in-1 Ladestation für iPhone, Apple Watch und AirPods – die
-                  beste Lösung 2026
+                  3-in-1 Ladestation für iPhone, Apple Watch und AirPods:
+                  worauf es ankommt
                 </span>
               </Link>
             </li>
