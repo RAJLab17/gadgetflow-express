@@ -42,6 +42,23 @@ assert.ok(shopHtml.includes('<meta http-equiv="refresh" content="0; url=/nexus" 
 assert.ok(shopHtml.includes('<link rel="canonical" href="https://raj.ch/nexus" />') && shopHtml.includes('content="noindex, follow"'), '/shop is noindex with NEXUS canonical');
 assert.ok(!shopHtml.includes('ld+json') && !shopHtml.includes('<script'), '/shop has no JSON-LD or scripts');
 assert.equal(shopHtml.replace(/<head>[\s\S]*<\/head>/, '').replace(/<[^>]+>/g, '').trim(), 'RAJ NEXUS ansehen', '/shop body is only the link');
+const officeHtml = renderRetiredHtml('/kabelloses-laden-buero-schweiz')!;
+assert.equal(snapshot['/kabelloses-laden-buero-schweiz'], undefined, 'Retired office page has no crawler copy');
+assert.ok(officeHtml.includes('content="0; url=/kabelloses-laden-firmen-schweiz"') && officeHtml.includes('<link rel="canonical" href="https://raj.ch/kabelloses-laden-firmen-schweiz" />') && officeHtml.includes('content="noindex, follow"') && !officeHtml.includes('<script'), 'Office page refreshes to the company page, noindex');
+const shell = '<html><head><meta name="viewport" content="width=device-width"></head><body><noscript><div style="max-width:800px"></div></noscript></body></html>';
+const internalLinks = (route: string) => [...renderRouteHtml(shell, refreshed[route]).matchAll(/<a href="(\/[^"]*)"/g)].map(m => m[1]);
+for (const route of ['/', '/nexus', '/matrix', '/airpods-case', '/qi2-erklaert', '/blog']) {
+  const links = internalLinks(route);
+  for (const target of ['/nexus', '/matrix', '/airpods-case', '/blog', '/faq', '/qi2-erklaert', '/magsafe-ladestation-schweiz', '/vergleich', '/kabelloses-laden-firmen-schweiz', '/impressum']) assert.ok(links.includes(target), `${route} crawler HTML links to ${target}`);
+  assert.ok(!links.includes('/kabelloses-laden-buero-schweiz') && !links.includes('/shop'), 'No links to retired pages');
+}
+assert.ok(internalLinks('/matrix').filter(l => l === '/airpods-case').length >= 3, 'MATRIX links to the AirPods Case in menu, footer and content');
+for (const [route, h1] of Object.entries({'/nexus':'RAJ NEXUS: 3-in-1 Qi2.2 Ladestation für iPhone, Apple Watch und AirPods','/matrix':'RAJ MATRIX: MagSafe Carbon-Hülle für iPhone 17 Pro und 18 Pro','/airpods-case':'RAJ MATRIX Carbon-Hülle für AirPods 4 und 5','/3-in-1-ladestation-iphone-apple-watch-airpods':'3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt'})) {
+  const html = renderRouteHtml(shell, refreshed[route]);
+  assert.equal(html.match(/<h1>/g)?.length, 1, `${route} has exactly one H1`);
+  assert.ok(html.includes(`<h1>${h1}</h1>`), `${route} descriptive H1`);
+}
+assert.ok(!/beste/i.test(JSON.stringify(snapshot['/3-in-1-ladestation-iphone-apple-watch-airpods'])), 'No superlative on the 3-in-1 guide');
 const retiredClaims = /90 Minuten|ca\. 90|1,5 Stunden|5x schneller|LAUNCH IN|Menschen haben/i;
 assert.ok(!retiredClaims.test(JSON.stringify(snapshot)), 'No retired charging-time or launch claims in crawler HTML');
 assert.throws(()=>refreshSnapshotPrices(snapshot, {}), /price missing/, 'Publication cannot fall back to stale prices');

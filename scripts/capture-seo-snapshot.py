@@ -60,6 +60,11 @@ def price_free_snapshot(out):
         if route in PRICE_COPY_ROUTES:
             # Monetary paragraphs belong to live React, not the crawler template.
             snap['blocks'] = [faq_clean(b) for b in snap['blocks'] if (not money.search(b['text']) or (faq_token and re.search(r'\b(?:kostet|kosten)\b', b['text']))) and not b['text'].upper().startswith('BLACK WEEK')]
+        if route in PRICE_COPY_ROUTES:
+            # Link labels keep their target but never a stored price.
+            for item in snap.get('links', []):
+                item['text'] = money.sub('', item['text']).strip(' ·–—-|')
+            snap['links'] = [item for item in snap.get('links', []) if item['text']]
         schemas = []
         for raw in snap['jsonLd']:
             schema = json.loads(raw)
@@ -87,6 +92,28 @@ EXTRACT = r"""(path) => {
     return schema['@type'] === 'FAQPage' ? schema.mainEntity.map(q => [q.name, q.acceptedAnswer.text]) : [];
   }) : []);
   const skip = el => el.closest('header, footer, nav, [aria-hidden="true"], #matrix-shell, script, style, noscript');
+  const escHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // Internal links become site-relative paths; same-page anchors and mailto stay plain text.
+  const linkHref = a => {
+    const raw = a.getAttribute('href') || '';
+    if (!raw || raw.startsWith('#') || /^(mailto|tel|javascript):/i.test(raw)) return null;
+    const url = new URL(raw, location.href);
+    if (url.origin === location.origin || /^(www\.)?raj\.ch$/.test(url.hostname)) {
+      if (url.pathname === location.pathname && url.hash) return null;
+      return url.pathname + url.hash;
+    }
+    return /^https?:$/.test(url.protocol) ? url.href : null;
+  };
+  const withLinks = node => {
+    if (node.nodeType === 3) return escHtml(node.textContent);
+    if (node.nodeType !== 1) return '';
+    if (node.tagName === 'BR') return ' ';
+    if (node.matches('[aria-hidden="true"], script, style, svg')) return '';
+    const inner = [...node.childNodes].map(withLinks).join('');
+    const href = node.tagName === 'A' && inner.trim() ? linkHref(node) : null;
+    return href ? '<a href="' + escHtml(href) + '">' + inner.trim() + '</a>' : inner;
+  };
+  const BLOCKS = 'h1, h2, h3, p, li, summary';
   const blocks = []; let len = 0;
   for (const el of root.querySelectorAll('h1, h2, h3, p, li, details > summary' + (captureTable ? ', table' : ''))) {
     if (skip(el)) continue;
@@ -102,10 +129,32 @@ EXTRACT = r"""(path) => {
     const t = (el.closest('details') ? el.textContent : el.innerText || '').replace(/\s+/g, ' ').trim();
     if (!t || t.length < 2) continue;
     if (blocks.length && blocks[blocks.length-1].text === t) continue;
-    blocks.push({ tag: el.tagName === 'SUMMARY' ? 'h3' : el.tagName.toLowerCase(), text: t });
+    const block = { tag: el.tagName === 'SUMMARY' ? 'h3' : el.tagName.toLowerCase(), text: t };
+    if (!el.closest('details') && el.querySelector('a[href]')) {
+      const html = withLinks(el).replace(/\s+/g, ' ').trim();
+      if (html.includes('<a href=')) block.html = html;
+    }
+    blocks.push(block);
     const answer = faqAnswers.get(t);
     if (answer) blocks.push({ tag: 'p', text: answer });
     len += t.length; if (len > 12000) break;
+  }
+  // Cards and buttons: links outside the captured text blocks.
+  const links = []; const seenLinks = new Set();
+  for (const a of root.querySelectorAll('a[href]')) {
+    if (skip(a) || a.closest(BLOCKS)) continue;
+    const href = linkHref(a);
+    if (!href || !href.startsWith('/')) continue;
+    // Text nodes joined with spaces (cards stack label lines); loading dots and counters are not labels.
+    const parts = []; const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const part = walker.currentNode.textContent.replace(/\s+/g, ' ').trim();
+      if (part && !/^\d+\s*%$/.test(part) && !walker.currentNode.parentElement.closest('[aria-hidden="true"], svg')) parts.push(part);
+    }
+    const text = (parts.join(' ').replace(/…/g, '').replace(/[\s·–—→›|]+$/, '').replace(/\s+/g, ' ').trim() || a.getAttribute('aria-label') || a.querySelector('img[alt]')?.getAttribute('alt') || '').trim();
+    if (!text || seenLinks.has(href + '|' + text)) continue;
+    seenLinks.add(href + '|' + text);
+    links.push({ href, text: text.slice(0, 160) });
   }
   const h1 = [...document.querySelectorAll('h1')].map(h => (h.innerText||'').replace(/\s+/g,' ').trim()).find(Boolean) || null;
   return {
@@ -125,7 +174,7 @@ EXTRACT = r"""(path) => {
     twitterTitle: m('meta[name="twitter:title"]'),
     twitterDescription: m('meta[name="twitter:description"]'),
     twitterImage: m('meta[name="twitter:image"]'),
-    h1, jsonLd: ld, blocks,
+    h1, jsonLd: ld, blocks, links,
   };
 }"""
 
@@ -150,7 +199,8 @@ async def main():
             print(path, "|", data["title"], "|", data["canonical"], "|", data["h1"])
             await page.close()
         await b.close()
-    out.pop('/shop', None)
+    for retired in ('/shop', '/kabelloses-laden-buero-schweiz'):
+        out.pop(retired, None)
     selected = {path: out[path] for path in paths}
     out.update(price_free_snapshot(selected))
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")

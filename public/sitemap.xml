@@ -36,6 +36,7 @@
   </url>
   <url>
     <loc>https://raj.ch/matrix</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -80,6 +81,7 @@
   </url>
   <url>
     <loc>https://raj.ch/airpods-case</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -107,6 +109,7 @@
   </url>
   <url>
     <loc>https://raj.ch/nexus</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -201,6 +204,7 @@
   </url>
   <url>
     <loc>https://raj.ch/blog</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -226,7 +230,7 @@
   </url>
   <url>
     <loc>https://raj.ch/blog/iphone-17-pro-huelle-iphone-18-pro</loc>
-    <lastmod>2026-10-12</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -253,7 +257,7 @@
   </url>
   <url>
     <loc>https://raj.ch/3-in-1-ladestation-iphone-apple-watch-airpods</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -262,7 +266,7 @@
   </url>
   <url>
     <loc>https://raj.ch/magsafe-ladestation-schweiz</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -271,19 +275,19 @@
   </url>
   <url>
     <loc>https://raj.ch/iphone-standby-ladestation-schweiz</loc>
-    <lastmod>2026-05-03</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://raj.ch/qi2-erklaert</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://raj.ch/vergleich</loc>
-    <lastmod>2026-05-02</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
     <image:image>
@@ -291,14 +295,8 @@
     </image:image>
   </url>
   <url>
-    <loc>https://raj.ch/kabelloses-laden-buero-schweiz</loc>
-    <lastmod>2026-05-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.80</priority>
-  </url>
-  <url>
     <loc>https://raj.ch/kabelloses-laden-firmen-schweiz</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>

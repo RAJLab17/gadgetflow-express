@@ -8,8 +8,8 @@ const PAGE_URL = "https://raj.ch/3-in-1-ladestation-iphone-apple-watch-airpods";
 const article = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "3-in-1 Ladestation iPhone Apple Watch AirPods – die beste Lösung 2026",
-  description: "Drei Geräte, ein Ladegerät. Die beste 3-in-1 Ladestation für Apple-Nutzer in der Schweiz.",
+  headline: "3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt",
+  description: "Drei Geräte, ein Ladegerät. Worauf es bei einer 3-in-1 Ladestation für Apple-Nutzer in der Schweiz ankommt.",
   datePublished: "2026-05-03",
   dateModified: "2026-05-03",
   author: { "@type": "Organization", name: "RAJ" },
@@ -35,7 +35,7 @@ const ThreeInOnePage = () => {
       metaDescription="Alle drei Apple-Geräte gleichzeitig laden: worauf es bei einer 3-in-1 Ladestation für iPhone, Apple Watch und AirPods ankommt. Mit dem Qi2.2 zertifizierten RAJ NEXUS."
       canonical="https://raj.ch/3-in-1-ladestation-iphone-apple-watch-airpods"
       eyebrow="Guide"
-      heading={<>3-in-1 Ladestation für iPhone, Apple Watch und AirPods – die beste Lösung 2026</>}
+      heading={<>3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt</>}
       intro={
         <>
           iPhone, Apple Watch, AirPods – drei Geräte die täglich geladen werden müssen. Drei separate Kabel oder Ladegeräte sind 2026 keine Lösung mehr. Eine 3-in-1 Ladestation ersetzt alles – aber welche ist die richtige?
@@ -74,7 +74,7 @@ const ThreeInOnePage = () => {
 
       <section>
         <h2 className="text-2xl md:text-3xl font-light tracking-tight text-foreground mb-6">
-          Die beste 3-in-1 Ladestation in der Schweiz 2026
+          Der RAJ NEXUS im Überblick
         </h2>
         <div className="overflow-x-auto -mx-6 px-6">
           <table className="w-full text-sm md:text-base border-collapse">

@@ -39,7 +39,7 @@ export function refreshSnapshotPrices(snapshot: Record<string, RouteSnapshot>, p
       if (!pricing) throw new Error(`SEO Shopify price missing for ${route}`);
       const value = Number(pricing.price);
       const label = `CHF ${Number.isInteger(value) ? value : value.toFixed(2)}`;
-      snap.blocks = snap.blocks.map(block => ({...block, text: block.text.replaceAll(token, label)}));
+      snap.blocks = snap.blocks.map(block => ({...block, text: block.text.replaceAll(token, label), ...(block.html ? {html: block.html.replaceAll(token, label)} : {})}));
       snap.jsonLd = snap.jsonLd.map(raw => raw.replaceAll(token, label));
     }
     snap.jsonLd = snap.jsonLd.map(raw => {

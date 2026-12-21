@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { trackMetaEvent } from "@/lib/meta-pixel";
 import { useReveal } from "@/lib/reveal";
+import { FOOTER_COLUMNS } from "@/content/site-nav";
 import logo from "@/assets/logo-new-400w.webp";
 
 const Footer = () => {
@@ -43,8 +44,10 @@ const Footer = () => {
   const newsletterRef = useReveal<HTMLDivElement>();
   const brandRef = useReveal<HTMLDivElement>();
   const navRef = useReveal<HTMLDivElement>();
+  const guideRef = useReveal<HTMLDivElement>();
   const supportRef = useReveal<HTMLDivElement>();
   const legalRef = useReveal<HTMLDivElement>();
+  const columnRefs = [navRef, guideRef, supportRef, legalRef];
   const trustRef = useReveal<HTMLDivElement>();
 
   return (
@@ -105,8 +108,8 @@ const Footer = () => {
 
       {/* Main Footer */}
       <div className="container mx-auto px-4 py-16 relative">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          <div ref={brandRef} className="reveal md:col-span-1">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-12 lg:gap-8">
+          <div ref={brandRef} className="reveal md:col-span-3 lg:col-span-1">
             <a href="https://raj.ch" className="flex items-center gap-3 mb-4 group">
               <img
                 src={logo}
@@ -137,52 +140,18 @@ const Footer = () => {
             </div>
           </div>
 
-          <div ref={navRef} className="reveal" style={{ transitionDelay: "100ms" }}>
-            <h4 className="font-semibold mb-6 text-foreground">Navigation</h4>
-            <ul className="space-y-3">
-              {[
-                { label: "RAJ NEXUS", href: "/nexus" },
-                { label: "RAJ MATRIX", href: "/matrix" },
-                { label: "RAJ APEX", href: "/apex" },
-                { label: "Alle Produkte", href: "/produkte" },
-                { label: "Für Firmen", href: "/kabelloses-laden-firmen-schweiz" },
-                { label: "Über uns", href: "/about" },
-              ].map((link) => (
-                <li key={link.label}>
-                  <Link to={link.href} className="text-muted-foreground hover:text-primary transition-colors">{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-
-          </div>
-
-          <div ref={supportRef} className="reveal" style={{ transitionDelay: "200ms" }}>
-            <h4 className="font-semibold mb-6 text-foreground">Support</h4>
-            <ul className="space-y-3">
-              <li><Link to="/faq" className="text-muted-foreground hover:text-primary transition-colors">FAQ</Link></li>
-              <li><Link to="/versand" className="text-muted-foreground hover:text-primary transition-colors">Versand & Rückgabe</Link></li>
-              <li><Link to="/kontakt" className="text-muted-foreground hover:text-primary transition-colors">Kontakt</Link></li>
-              <li><Link to="/manuals" className="text-muted-foreground hover:text-primary transition-colors">Manuals & Downloads</Link></li>
-              <li><Link to="/reviews" className="text-muted-foreground hover:text-primary transition-colors">Bewertungen</Link></li>
-
-            </ul>
-          </div>
-
-          <div ref={legalRef} className="reveal" style={{ transitionDelay: "300ms" }}>
-            <h4 className="font-semibold mb-6 text-foreground">Dokumente & Rechtliches</h4>
-            <ul className="space-y-3">
-              {[
-                { label: "Produktdokumentation", href: "/manuals" },
-                { label: "Datenschutz", href: "/datenschutz" },
-                { label: "AGB", href: "/agb" },
-                { label: "Impressum", href: "/impressum" },
-              ].map((link) => (
-                <li key={link.label}>
-                  <Link to={link.href} className="text-muted-foreground hover:text-primary transition-colors">{link.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {FOOTER_COLUMNS.map((column, i) => (
+            <div key={column.title} ref={columnRefs[i]} className="reveal" style={{ transitionDelay: `${(i + 1) * 100}ms` }}>
+              <h4 className="font-semibold mb-6 text-foreground">{column.title}</h4>
+              <ul className="space-y-3">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link to={link.href} className="text-muted-foreground hover:text-primary transition-colors">{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <div ref={trustRef} className="reveal border-t border-border mt-12 pt-8" style={{ transitionDelay: "400ms" }}>

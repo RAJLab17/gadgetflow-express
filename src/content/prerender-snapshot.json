@@ -111,6 +111,60 @@
     "tag": "p",
     "text": "Mitarbeiter- und Kundengeschenke ab 10 Stück"
    }
+  ],
+  "links": [
+   {
+    "href": "/matrix",
+    "text": "RAJ MATRIX ansehen"
+   },
+   {
+    "href": "/nexus",
+    "text": "Bis zu 25 W Qi2.2 · drei Geräte"
+   },
+   {
+    "href": "/apex",
+    "text": "RAJ APEX vormerken"
+   },
+   {
+    "href": "/matrix",
+    "text": "RAJ MATRIX HÜLLE · AB"
+   },
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS 3-IN-1"
+   },
+   {
+    "href": "/apex",
+    "text": "RAJ APEX FÜRS AUTO · VORMERKEN"
+   },
+   {
+    "href": "/nexus",
+    "text": "NEXUS"
+   },
+   {
+    "href": "/matrix",
+    "text": "MATRIX"
+   },
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS ansehen"
+   },
+   {
+    "href": "/nexus",
+    "text": "Jetzt kaufen"
+   },
+   {
+    "href": "/matrix",
+    "text": "MATRIX ansehen"
+   },
+   {
+    "href": "/matrix",
+    "text": "Set ansehen"
+   },
+   {
+    "href": "/kabelloses-laden-firmen-schweiz",
+    "text": "Für Firmen Mitarbeiter- und Kundengeschenke ab 10 Stück"
+   }
   ]
  },
  "/produkte": {
@@ -187,6 +241,44 @@
     "tag": "h2",
     "text": "Für ein Setup, das ruhiger aussieht und besser funktioniert."
    }
+  ],
+  "links": [
+   {
+    "href": "/nexus",
+    "text": "Das Original"
+   },
+   {
+    "href": "/nexus",
+    "text": "Entdecken"
+   },
+   {
+    "href": "/matrix",
+    "text": "Jetzt verfügbar"
+   },
+   {
+    "href": "/matrix",
+    "text": "Entdecken"
+   },
+   {
+    "href": "/airpods-case",
+    "text": "Jetzt verfügbar"
+   },
+   {
+    "href": "/airpods-case",
+    "text": "Entdecken"
+   },
+   {
+    "href": "/apex",
+    "text": "Unterwegs"
+   },
+   {
+    "href": "/apex",
+    "text": "Entdecken"
+   },
+   {
+    "href": "/nexus",
+    "text": "Mit NEXUS beginnen"
+   }
   ]
  },
  "/matrix": {
@@ -206,7 +298,7 @@
   "twitterTitle": "MagSafe Carbon-Hülle für iPhone 18 Pro & 17 Pro (Max) | RAJ MATRIX",
   "twitterDescription": "Schlanke MagSafe-Hülle mit echter Carbon-Oberfläche auf einer Polycarbonat-Hartschale für iPhone 17 Pro, 17 Pro Max, 18 Pro und 18 Pro Max. Qi2.2 Laden durch die Hülle, goldfarbene Aluminium-Knöpfe. gratis Versand.",
   "twitterImage": "https://raj.ch/__l5e/assets-v1/889e1d7c-9c1c-4fc2-8983-c6b7bcd8be92/raj-matrix-share.jpg",
-  "h1": "MATRIX",
+  "h1": "RAJ MATRIX: MagSafe Carbon-Hülle für iPhone 17 Pro und 18 Pro",
   "jsonLd": [
    "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"RAJ MATRIX Carbon Hülle MagSafe\",\"material\":\"Polycarbonat-Hartschale mit echter Carbon-Oberfläche\",\"brand\":{\"@type\":\"Brand\",\"name\":\"RAJ\"},\"description\":\"RAJ MATRIX, schlanke MagSafe-Hülle mit echter Carbon-Oberfläche auf einer Polycarbonat-Hartschale für iPhone 17 Pro, 17 Pro Max, 18 Pro und 18 Pro Max. Cherry Carbon und Onyx Carbon mit goldenen Aluminium-Knöpfen, MagSafe- und Qi2.2-kompatibel, abgestimmt auf RAJ NEXUS.\",\"image\":[\"https://raj.ch/__l5e/assets-v1/889e1d7c-9c1c-4fc2-8983-c6b7bcd8be92/raj-matrix-share.jpg\",\"https://raj.ch/__l5e/assets-v1/92d7bef2-3f0d-4790-b395-276c106f849b/18-cherry-darkcherry-norm-full.webp\",\"https://raj.ch/__l5e/assets-v1/fdf9f07a-b828-43af-a818-9a0b9dc69da7/18-onyx-darkgrey-v2-full.webp\"],\"url\":\"https://raj.ch/matrix\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://raj.ch/matrix\",\"priceCurrency\":\"CHF\",\"availability\":\"https://schema.org/InStock\",\"hasMerchantReturnPolicy\":{\"@type\":\"MerchantReturnPolicy\",\"applicableCountry\":\"CH\",\"returnPolicyCategory\":\"https://schema.org/MerchantReturnFiniteReturnWindow\",\"merchantReturnDays\":30,\"returnMethod\":\"https://schema.org/ReturnByMail\",\"returnFees\":\"https://schema.org/FreeReturn\"},\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"description\":\"Lieferung in 2–3 Werktagen\",\"shippingRate\":{\"@type\":\"MonetaryAmount\",\"value\":\"0\",\"currency\":\"CHF\"},\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"CH\"},\"deliveryTime\":{\"@type\":\"ShippingDeliveryTime\",\"handlingTime\":{\"@type\":\"QuantitativeValue\",\"minValue\":0,\"maxValue\":0,\"unitCode\":\"d\"},\"transitTime\":{\"@type\":\"QuantitativeValue\",\"minValue\":2,\"maxValue\":3,\"unitCode\":\"d\"}}}}}",
    "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Ist das echtes Carbon?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Die Oberfläche der MATRIX ist aus echtem Carbon, matt und griffig, auf einer stabilen Hartschale aus Polycarbonat. Tasten und Kameraring sind aus eloxiertem Aluminium.\"}},{\"@type\":\"Question\",\"name\":\"Passt sie auf mein iPhone?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"MATRIX gibt es für iPhone 17 Pro, 17 Pro Max, 18 Pro und 18 Pro Max. 17 Pro und 18 Pro nutzen dieselbe Hülle, ebenso die beiden Pro Max. Für andere Modelle gibt es sie derzeit nicht.\"}},{\"@type\":\"Question\",\"name\":\"Funktionieren MagSafe und kabelloses Laden?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Der N52-Magnetring hält das iPhone auf MagSafe-Ladegeräten und Haltern. Laden mit Qi2.2 und bis zu 25 W funktioniert durch die Hülle.\"}},{\"@type\":\"Question\",\"name\":\"Schützt sie die Kamera?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ein erhöhter Rand schützt Kamera und Display, wenn das iPhone auf dem Tisch liegt. Die Kamera ist von einem Ring aus eloxiertem Aluminium umrahmt.\"}},{\"@type\":\"Question\",\"name\":\"Cherry Carbon oder Onyx Carbon?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cherry Carbon ist ein gedeckter, warmer Kirschton mit sichtbarer Struktur, Onyx Carbon ist fast schwarz. Beide haben goldene Knöpfe und kosten {{MATRIX_FAQ_PRICE}}. Oben siehst du jede Farbe zusammen mit deiner iPhone-Farbe.\"}},{\"@type\":\"Question\",\"name\":\"Passt die MATRIX zum RAJ NEXUS?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Der Magnetring sitzt so, dass das iPhone auf dem NEXUS in derselben Position einrastet, mit oder ohne Hülle. Geladen wird mit Qi2.2 durch die Hülle.\"}},{\"@type\":\"Question\",\"name\":\"Wann kommt meine Bestellung?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Der Versand in der Schweiz ist gratis. Die Post liefert in 2 bis 3 Werktagen, du bekommst eine Sendungsverfolgung per E-Mail.\"}},{\"@type\":\"Question\",\"name\":\"Wie funktioniert die Rückgabe?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"30 Tage ab Erhalt, ohne Gebrauchsspuren und in der Originalverpackung. Die Rücksendeetikette bekommst du gratis. Das Geld ist innert 3 bis 5 Werktagen zurück.\"}}]}"
@@ -214,11 +306,7 @@
   "blocks": [
    {
     "tag": "h1",
-    "text": "MATRIX"
-   },
-   {
-    "tag": "p",
-    "text": "MagSafe Hülle aus echtem Carbon"
+    "text": "RAJ MATRIX: MagSafe Carbon-Hülle für iPhone 17 Pro und 18 Pro"
    },
    {
     "tag": "li",
@@ -432,6 +520,28 @@
     "tag": "p",
     "text": "Mehr erfahren"
    }
+  ],
+  "links": [
+   {
+    "href": "/airpods-case",
+    "text": "AirPods Case"
+   },
+   {
+    "href": "/nexus",
+    "text": "Zum NEXUS"
+   },
+   {
+    "href": "/blog/iphone-17-pro-huelle-iphone-18-pro",
+    "text": "Passt eine iPhone 17 Pro Hülle aufs 18 Pro?"
+   },
+   {
+    "href": "/airpods-case",
+    "text": "MATRIX AirPods Case"
+   },
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation"
+   }
   ]
  },
  "/airpods-case": {
@@ -451,7 +561,7 @@
   "twitterTitle": "MATRIX AirPods 4 & 5 Case – Echtes Carbon | RAJ",
   "twitterDescription": "Hülle aus echtem Carbon für AirPods 4 & 5 in Cherry Carbon oder Onyx Carbon mit goldenem RAJ Blitz.",
   "twitterImage": "https://raj.ch/__l5e/assets-v1/b8f774f2-944d-45b9-b88a-e8f79c2a6af0/raj-airpods-share.jpg",
-  "h1": "MATRIX AirPods Case",
+  "h1": "RAJ MATRIX Carbon-Hülle für AirPods 4 und 5",
   "jsonLd": [
    "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Passt die Hülle auf meine AirPods?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, auf AirPods 4 (mit und ohne aktive Geräuschunterdrückung) und AirPods 5. Die Ladecases haben laut Apple dieselben Masse. Für AirPods Pro gibt es die Hülle nicht.\"}},{\"@type\":\"Question\",\"name\":\"Kann ich kabellos laden, ohne die Hülle abzunehmen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, wenn dein Ladecase kabelloses Laden unterstützt: AirPods 4 mit ANC und AirPods 5. Zum Beispiel auf dem RAJ NEXUS.\"}},{\"@type\":\"Question\",\"name\":\"Ist das echtes Carbon?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Die Oberfläche ist aus echtem Carbon, gleich wie bei der MATRIX iPhone Hülle, auf einer Hartschale aus Polycarbonat. Der Karabiner ist aus eloxiertem Aluminium.\"}},{\"@type\":\"Question\",\"name\":\"Wofür ist der Karabiner?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Damit hängst du das Case an Tasche, Rucksack oder Schlüsselbund. Du kannst ihn abnehmen.\"}},{\"@type\":\"Question\",\"name\":\"Wann kommt meine Bestellung?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Gratis Versand mit der Post in 2 bis 3 Werktagen, mit Sendungsverfolgung.\"}},{\"@type\":\"Question\",\"name\":\"Kann ich zurückgeben?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"30 Tage ab Erhalt, ohne Gebrauchsspuren und in der Originalverpackung. Die Rücksendeetikette ist gratis.\"}}]}",
    "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"RAJ MATRIX Hülle aus echtem Carbon für AirPods 4 & 5\",\"brand\":{\"@type\":\"Brand\",\"name\":\"RAJ\"},\"description\":\"Hülle aus echtem Carbon für AirPods 4 und AirPods 5 in Cherry Carbon oder Onyx Carbon mit goldenem RAJ Blitz.\",\"material\":\"Polycarbonat-Hartschale mit echter Carbon-Oberfläche\",\"sku\":\"RAJ-MTX-AP4-CHY\",\"image\":[\"https://raj.ch/__l5e/assets-v1/b8f774f2-944d-45b9-b88a-e8f79c2a6af0/raj-airpods-share.jpg\",\"https://raj.ch/__l5e/assets-v1/70f4701b-7082-4733-bd95-32c87cda3cf3/airpods-cherry-bolt.webp\",\"https://raj.ch/__l5e/assets-v1/85b897bc-20a7-43f1-b648-9423827acb9b/airpods-onyx-original-bolt.webp\",\"https://raj.ch/__l5e/assets-v1/3b607b5f-575f-43ee-b2b7-9f62e6a09faa/airpods-cherry-desk-1200.webp\",\"https://raj.ch/__l5e/assets-v1/3562fdd2-2166-44ad-aece-3024d803e35a/airpods-cherry-bag-1200.webp\",\"https://raj.ch/__l5e/assets-v1/4c377f61-6568-49d2-83af-8266f8e7a435/airpods-cherry-bedside-1200.webp\",\"https://raj.ch/__l5e/assets-v1/0941d081-5ca5-4ad6-8e86-3d86de3b7971/airpods-onyx-desk-1200.webp\"],\"url\":\"https://raj.ch/airpods-case\",\"offers\":{\"@type\":\"Offer\",\"url\":\"https://raj.ch/airpods-case\",\"priceCurrency\":\"CHF\",\"availability\":\"https://schema.org/InStock\",\"hasMerchantReturnPolicy\":{\"@type\":\"MerchantReturnPolicy\",\"applicableCountry\":\"CH\",\"returnPolicyCategory\":\"https://schema.org/MerchantReturnFiniteReturnWindow\",\"merchantReturnDays\":30,\"returnMethod\":\"https://schema.org/ReturnByMail\",\"returnFees\":\"https://schema.org/FreeReturn\"},\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"description\":\"Gratis Versand, 2 bis 3 Tage\",\"shippingRate\":{\"@type\":\"MonetaryAmount\",\"value\":\"0\",\"currency\":\"CHF\"},\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"CH\"},\"deliveryTime\":{\"@type\":\"ShippingDeliveryTime\",\"handlingTime\":{\"@type\":\"QuantitativeValue\",\"minValue\":0,\"maxValue\":0,\"unitCode\":\"d\"},\"transitTime\":{\"@type\":\"QuantitativeValue\",\"minValue\":2,\"maxValue\":3,\"unitCode\":\"d\"}}}}}"
@@ -459,11 +569,7 @@
   "blocks": [
    {
     "tag": "h1",
-    "text": "MATRIX AirPods Case"
-   },
-   {
-    "tag": "p",
-    "text": "Hülle aus echtem Carbon für AirPods 4 und 5"
+    "text": "RAJ MATRIX Carbon-Hülle für AirPods 4 und 5"
    },
    {
     "tag": "li",
@@ -500,6 +606,14 @@
    {
     "tag": "h2",
     "text": "Was Kundinnen sagen"
+   },
+   {
+    "tag": "p",
+    "text": "«Die Handyhülle und das AirPods-Case sehen einfach super aus, fühlen sich hochwertig an und sind perfekt verarbeitet.»"
+   },
+   {
+    "tag": "p",
+    "text": "Das AirPods Case ist neu und hat noch keine eigenen Bewertungen. Du hast es gekauft? Wir freuen uns über deine ehrliche Meinung."
    },
    {
     "tag": "p",
@@ -576,6 +690,44 @@
    {
     "tag": "p",
     "text": "Lädt deine AirPods durch die Hülle, zusammen mit iPhone und Apple Watch."
+   },
+   {
+    "tag": "p",
+    "text": "Mehr erfahren"
+   }
+  ],
+  "links": [
+   {
+    "href": "/matrix",
+    "text": "Zur MATRIX"
+   },
+   {
+    "href": "/nexus",
+    "text": "Zum NEXUS"
+   },
+   {
+    "href": "/qi2-erklaert",
+    "text": "Qi2.2 erklärt"
+   },
+   {
+    "href": "/versand",
+    "text": "Versand & Rückgabe"
+   },
+   {
+    "href": "/matrix",
+    "text": "MATRIX iPhone Hülle ansehen"
+   },
+   {
+    "href": "/matrix",
+    "text": "RAJ MATRIX: MagSafe Carbon-Hülle"
+   },
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation"
+   },
+   {
+    "href": "/3-in-1-ladestation-iphone-apple-watch-airpods",
+    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods"
    }
   ]
  },
@@ -687,7 +839,8 @@
     "tag": "p",
     "text": "RAJ APEX kommt mit 3 Jahre Garantie ab Kaufdatum."
    }
-  ]
+  ],
+  "links": []
  },
  "/nexus": {
   "title": "RAJ NEXUS – 3-in-1 Qi2.2 Wireless Charger Schweiz",
@@ -706,7 +859,7 @@
   "twitterTitle": "RAJ NEXUS – 3-in-1 Qi2.2 Wireless Charger Schweiz",
   "twitterDescription": "RAJ NEXUS – 3-in-1 Qi2.2 Wireless Charger Schweiz für iPhone, Apple Watch und AirPods.",
   "twitterImage": "https://raj.ch/__l5e/assets-v1/cdddfd2f-1578-429b-ae0b-b80fb4355cd5/raj-nexus-share.jpg",
-  "h1": "NEXUS",
+  "h1": "RAJ NEXUS: 3-in-1 Qi2.2 Ladestation für iPhone, Apple Watch und AirPods",
   "jsonLd": [
    "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://raj.ch/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"RAJ NEXUS\",\"item\":\"https://raj.ch/nexus\"}]}",
    "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"RAJ NEXUS 3-in-1 Wireless Charger\",\"description\":\"3-in-1 Qi2.2 Ladestation für iPhone, Apple Watch und AirPods. Bis zu 25 W, klappbar. Im Paket: NEXUS und USB-C Kabel, ohne Netzteil. USB-C PD ab 30 W erforderlich. RAJ GmbH aus Weinfelden TG.\",\"image\":[\"https://raj.ch/__l5e/assets-v1/97f0b3a9-fba5-4a82-b109-6c82e5582779/nexus-hero-v2-1200w.webp\",\"https://raj.ch/__l5e/assets-v1/cdddfd2f-1578-429b-ae0b-b80fb4355cd5/raj-nexus-share.jpg\"],\"brand\":{\"@type\":\"Brand\",\"name\":\"RAJ\"},\"manufacturer\":{\"@type\":\"Organization\",\"name\":\"RAJ GmbH\",\"url\":\"https://raj.ch\",\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Weinfelden\",\"addressRegion\":\"Thurgau\",\"postalCode\":\"8570\",\"addressCountry\":\"CH\"}},\"sku\":\"RAJ-NEXUS-001\",\"category\":\"Electronics > Chargers > Wireless Chargers\",\"material\":\"Aluminium\",\"color\":\"Black / Gold\",\"weight\":{\"@type\":\"QuantitativeValue\",\"value\":\"200\",\"unitCode\":\"GRM\"},\"additionalProperty\":[{\"@type\":\"PropertyValue\",\"name\":\"Certification\",\"value\":\"Qi2.2 Certified\"},{\"@type\":\"PropertyValue\",\"name\":\"CE Certified\",\"value\":\"Yes\"},{\"@type\":\"PropertyValue\",\"name\":\"Charging Speed\",\"value\":\"Up to 25W for iPhone 16 and newer with iOS 26 (15W for older models), 5W (Apple Watch), 5W (AirPods)\"},{\"@type\":\"PropertyValue\",\"name\":\"Compatibility\",\"value\":\"iPhone 12 to iPhone 18 Series, Apple Watch, AirPods with wireless charging case\"},{\"@type\":\"PropertyValue\",\"name\":\"Design\",\"value\":\"Foldable, adjustable angle\"}],\"offers\":{\"@type\":\"Offer\",\"url\":\"https://raj.ch/nexus\",\"priceCurrency\":\"CHF\",\"validFrom\":\"2026-01-01\",\"availability\":\"https://schema.org/InStock\",\"itemCondition\":\"https://schema.org/NewCondition\",\"seller\":{\"@type\":\"Organization\",\"name\":\"RAJ GmbH\"},\"hasMerchantReturnPolicy\":{\"@type\":\"MerchantReturnPolicy\",\"applicableCountry\":\"CH\",\"returnPolicyCategory\":\"https://schema.org/MerchantReturnFiniteReturnWindow\",\"merchantReturnDays\":30,\"returnMethod\":\"https://schema.org/ReturnByMail\",\"returnFees\":\"https://schema.org/FreeReturn\"},\"shippingDetails\":{\"@type\":\"OfferShippingDetails\",\"shippingRate\":{\"@type\":\"MonetaryAmount\",\"value\":\"0\",\"currency\":\"CHF\"},\"shippingDestination\":{\"@type\":\"DefinedRegion\",\"addressCountry\":\"CH\"},\"deliveryTime\":{\"@type\":\"ShippingDeliveryTime\",\"handlingTime\":{\"@type\":\"QuantitativeValue\",\"minValue\":0,\"maxValue\":0,\"unitCode\":\"d\"},\"transitTime\":{\"@type\":\"QuantitativeValue\",\"minValue\":2,\"maxValue\":3,\"unitCode\":\"d\"}}}},\"aggregateRating\":{\"@type\":\"AggregateRating\",\"ratingValue\":5,\"reviewCount\":18,\"bestRating\":5,\"worstRating\":1},\"review\":[{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Jenny\"},\"datePublished\":\"2026-11-03T09:10:05.818066+00:00\",\"reviewBody\":\"Die Farben passen perfekt zusammen und ergeben eine besonders harmonische und hochwertige Kombination. Jederzeit wieder!\",\"name\":\"Burgundy Elegance\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Christoph\"},\"datePublished\":\"2026-07-30T14:15:00+00:00\",\"reviewBody\":\"Habe das Produkt als Geschenk für meinen Vater gekauft. Jetzt muss ich es mir zusätzlich selbst kaufen, weil mein Vater so davon geschwärmt hat. Wir sind beide vom RAJ NEXUS überzeugt.\",\"name\":\"RAJ NEXUS überzeugt\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Chris M.\"},\"datePublished\":\"2026-07-28T10:30:00+00:00\",\"reviewBody\":\"Beim Preis hab ich zuerst geschluckt. Aber nach einem Monat täglicher Nutzung habe ich mich von der Qualität überzeugen lassen. Das Aufklappen ist ein echter Mehrwert, da man es einfach und überall mitnehmen kann. Zudem macht das Andocken und sofortige Laden alles viel einfacher. Würde ich auf jeden Fall wieder kaufen.\",\"name\":\"Edles Produkt\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Laura\"},\"datePublished\":\"2026-07-17T14:31:29.299625+00:00\",\"reviewBody\":\"Ich bin sehr zufrieden mit meinem Kauf. Das Produkt ist hochwertig verarbeitet, entspricht genau der Beschreibung und wurde schnell geliefert. Klare Empfehlung, ich würde jederzeit wieder bestellen!\",\"name\":\"Qualität, die überzeugt!\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Aldin\"},\"datePublished\":\"2026-07-15T09:18:39.145482+00:00\",\"reviewBody\":\"Die Bestellung verlief reibungslos. Bereits beim Öffnen sieht man die Liebe zum Detail. Schnell angeschlossen und ohne grosses Tamtam wurden bereits Handy, Kopfhörer und Uhr geladen. Ich bin zufrieden.\",\"name\":\"Super Produkt\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Šomi\"},\"datePublished\":\"2026-07-12T16:59:26.814858+00:00\",\"reviewBody\":\"Ich bin mit dem Produkt sehr zufrieden. Es ist perfekt für meinen Schreibtisch, weil jetzt alles ordentlich an einem Ort ist und ich viel mehr Platz habe. Die Qualität ist sehr gut, die Verarbeitung wirkt hochwertig und die Anwendung ist unkompliziert. Es entspricht genau der Beschreibung und erfüllt meine Erwartungen voll und ganz. Ich kann das Produkt auf jeden Fall weiterempfehlen.\",\"name\":\"Wow Perfekt!\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Marcel\"},\"datePublished\":\"2026-07-11T11:39:33.689475+00:00\",\"reviewBody\":\"Ich bin einer der ersten, der bei der RAJ einen wireless Charger bestellt hat. Ich wollte es testen und eine schweizer Marke unterstützen. Preis ist okay verglichen mit anderen. Zu dem ist NEXUS auf dem neusten Standard. Mein Handy (Iphone 17 pro) wird in ca. 1h und 10-15min voll. Dachte nicht das es so schnell geht. Die Lieferung war schnell, ich habe es in 1 Tag erhalten. Ich hatte vorher Belkin und Anker gehabt und muss sagen obwohl RAJ eine neue Marke ist, spielen dir schon jetzt vorne mit dabei. Bin gespannt wie es hier weiter geht. Ich bin zu 100% zufrieden.\",\"name\":\"RAJ Nexus Feedback\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Randy M.\"},\"datePublished\":\"2026-07-07T19:04:14.791434+00:00\",\"reviewBody\":\"Ich nutze den RAJ NEXUS jetzt seit einiger Zeit und bin wirklich positiv überrascht. Die Verarbeitung wirkt hochwertig und das Gerät funktioniert zuverlässig. Besonders praktisch finde ich, dass ich mehrere Geräte gleichzeitig laden kann, ohne dass die Ladegeschwindigkeit darunter leidet. Ideal für unterwegs, im Büro oder zu Hause. Das Design ist schlicht und modern, und die Lieferung war schnell. Insgesamt ein sehr gutes Produkt mit einem fairen Preis. Ich würde den RAJ NEXUS jederzeit wieder kaufen und kann ihn definitiv weiterempfehlen. ⭐⭐⭐⭐⭐\",\"name\":\"Top Qualität und absolut alltagstauglich\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Egzon\"},\"datePublished\":\"2026-07-06T03:32:25.338023+00:00\",\"reviewBody\":\"Sehr zufrieden mit der Quali und der Leistung.\\nSehr hochwertiges feeling. Handy läd sehr schnell. Kann es sehr weiterempfehlen\",\"name\":\"Top Qualität und bomben Leistung\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}},{\"@type\":\"Review\",\"author\":{\"@type\":\"Person\",\"name\":\"Maik\"},\"datePublished\":\"2026-07-06T02:16:33.882952+00:00\",\"reviewBody\":\"Absolut empfehlenswert! Dieser 3-in-1-Charger ist genau das, was ich gesucht habe. Er lädt mein Smartphone, meine Smartwatch und meine Kopfhörer gleichzeitig – schnell, zuverlässig und ohne Kabelchaos. Das Design ist modern, hochwertig verarbeitet und passt perfekt auf den Nachttisch oder Schreibtisch. Besonders praktisch ist, dass alles an einem Ort geladen wird und ich nur noch ein einziges Kabel benötige. Funktioniert einwandfrei und spart jede Menge Platz. Klare Kaufempfehlung!\",\"name\":\"WOW!\",\"reviewRating\":{\"@type\":\"Rating\",\"ratingValue\":5,\"bestRating\":5,\"worstRating\":1}}]}",
@@ -715,11 +868,7 @@
   "blocks": [
    {
     "tag": "h1",
-    "text": "NEXUS"
-   },
-   {
-    "tag": "p",
-    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods"
+    "text": "RAJ NEXUS: 3-in-1 Qi2.2 Ladestation für iPhone, Apple Watch und AirPods"
    },
    {
     "tag": "li",
@@ -932,6 +1081,52 @@
    {
     "tag": "p",
     "text": "Der Magnetring ist auf den NEXUS abgestimmt. Das iPhone rastet in derselben Position ein, mit oder ohne Hülle."
+   },
+   {
+    "tag": "p",
+    "text": "Mehr erfahren"
+   }
+  ],
+  "links": [
+   {
+    "href": "/dokumente",
+    "text": "Dokumente & Rechtliches"
+   },
+   {
+    "href": "/manuals",
+    "text": "Manuals"
+   },
+   {
+    "href": "/matrix",
+    "text": "Zur MATRIX"
+   },
+   {
+    "href": "/blog/nexus-iphone-18-ladegeraet",
+    "text": "NEXUS fürs iPhone 18"
+   },
+   {
+    "href": "/3-in-1-ladestation-iphone-apple-watch-airpods",
+    "text": "3-in-1 Ladestation"
+   },
+   {
+    "href": "/iphone-standby-ladestation-schweiz",
+    "text": "StandBy am Nachttisch"
+   },
+   {
+    "href": "/about",
+    "text": "Über RAJ"
+   },
+   {
+    "href": "/qi2-erklaert",
+    "text": "Qi2 und Qi2.2 erklärt"
+   },
+   {
+    "href": "/magsafe-ladestation-schweiz",
+    "text": "MagSafe Ladestation: Kaufberatung"
+   },
+   {
+    "href": "/vergleich",
+    "text": "3-in-1 Ladestationen im Vergleich"
    }
   ]
  },
@@ -1087,6 +1282,28 @@
     "tag": "h2",
     "text": "Fragen? Schreib uns direkt."
    }
+  ],
+  "links": [
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS 3-in-1 Qi2.2 Ladestation für iPhone, Apple Watch und AirPods."
+   },
+   {
+    "href": "/matrix",
+    "text": "RAJ MATRIX Hülle aus echtem Carbon für iPhone 17 und 18 Pro."
+   },
+   {
+    "href": "/apex",
+    "text": "RAJ APEX Kabellose Ladehalterung fürs Auto. Bald verfügbar."
+   },
+   {
+    "href": "/kontakt",
+    "text": "Kontakt"
+   },
+   {
+    "href": "/produkte",
+    "text": "Produkte entdecken"
+   }
   ]
  },
  "/kontakt": {
@@ -1128,6 +1345,12 @@
    {
     "tag": "p",
     "text": "Web"
+   }
+  ],
+  "links": [
+   {
+    "href": "/",
+    "text": "raj.ch"
    }
   ]
  },
@@ -1249,7 +1472,8 @@
     "tag": "p",
     "text": "Der RAJ NEXUS kommt mit 3 Jahren Garantie gemäss Schweizer Recht. Bei Fragen oder Defekten: founder@raj.ch."
    }
-  ]
+  ],
+  "links": []
  },
  "/versand": {
   "title": "Versand und Rückgabe | RAJ, 30 Tage Rückgabe in der Schweiz",
@@ -1397,7 +1621,8 @@
     "tag": "p",
     "text": "Per E-Mail an info@raj.ch"
    }
-  ]
+  ],
+  "links": []
  },
  "/reviews": {
   "title": "Bewertungen RAJ – Echte Kundenmeinungen | RAJ",
@@ -1651,7 +1876,8 @@
     "tag": "p",
     "text": "Unboxing war ziemlich speziell. Für eine neue Marke sieht die Verpackung richtig gut aus, hätte ich nicht erwartet. Das Produkt selbst überzeugt. Ich merke keinen Unterschied zum Kabel, lädt genauso schnell. Am Anfang war ich ehrlich gesagt skeptisch gegenüber Wireless Charging generell — aber jetzt bin ich ein Fan davon. Handy drauf, es lädt. So einfach ist das."
    }
-  ]
+  ],
+  "links": []
  },
  "/blog": {
   "title": "RAJ Blog – Wissen rund um kabelloses Laden & Apple-Zubehör",
@@ -1735,11 +1961,11 @@
    },
    {
     "tag": "h2",
-    "text": "3-in-1 Ladestation iPhone Apple Watch AirPods – die beste Lösung 2026"
+    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt"
    },
    {
     "tag": "p",
-    "text": "Drei Geräte, ein Ladegerät. Die beste 3-in-1 Ladestation für Apple-Nutzer in der Schweiz."
+    "text": "Drei Geräte, ein Ladegerät. Worauf es bei einer 3-in-1 Ladestation für Apple-Nutzer in der Schweiz ankommt."
    },
    {
     "tag": "p",
@@ -1795,18 +2021,6 @@
    },
    {
     "tag": "h2",
-    "text": "Kabelloses Laden im Büro – Kabelsalat eliminieren für Schweizer KMUs"
-   },
-   {
-    "tag": "p",
-    "text": "Ein Gerät pro Arbeitsplatz statt drei Kabel. Wie Schweizer Unternehmen mit Qi2.2 Ordnung schaffen."
-   },
-   {
-    "tag": "p",
-    "text": "02.05.2026"
-   },
-   {
-    "tag": "h2",
     "text": "Kabelloses Laden für Unternehmen – Sicherheit und Ordnung für Schweizer KMUs"
    },
    {
@@ -1819,15 +2033,60 @@
    },
    {
     "tag": "li",
-    "text": "RAJ NEXUS – 3-in-1 Ladestation fürs iPhone 18 mit Qi2.2 und 25 Watt im Detail"
+    "text": "RAJ NEXUS – 3-in-1 Ladestation fürs iPhone 18 mit Qi2.2 und 25 Watt im Detail",
+    "html": "<a href=\"/blog/nexus-iphone-18-ladegeraet\">RAJ NEXUS – 3-in-1 Ladestation fürs iPhone 18 mit Qi2.2 und 25 Watt im Detail</a>"
    },
    {
     "tag": "li",
-    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods – die beste Lösung 2026"
+    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods – die beste Lösung 2026",
+    "html": "<a href=\"/3-in-1-ladestation-iphone-apple-watch-airpods\">3-in-1 Ladestation für iPhone, Apple Watch und AirPods – die beste Lösung 2026</a>"
    },
    {
     "tag": "li",
-    "text": "iPhone StandBy Ladestation in der Schweiz – Nachttisch-Setup optimal nutzen"
+    "text": "iPhone StandBy Ladestation in der Schweiz – Nachttisch-Setup optimal nutzen",
+    "html": "<a href=\"/iphone-standby-ladestation-schweiz\">iPhone StandBy Ladestation in der Schweiz – Nachttisch-Setup optimal nutzen</a>"
+   }
+  ],
+  "links": [
+   {
+    "href": "/blog/iphone-17-pro-huelle-iphone-18-pro",
+    "text": "12.10.2026 Passt eine iPhone 17 Pro Hülle auf das iPhone 18 Pro? Kurz gesagt: Bei der RAJ MATRIX ja. iPhone 17 Pro und 18 Pro nutzen dieselbe Hülle, ebenso 17 P"
+   },
+   {
+    "href": "/blog/nexus-iphone-18-ladegeraet",
+    "text": "17.09.2026 RAJ NEXUS – 3-in-1 Ladestation fürs iPhone 18 (Qi2.2, 25W) Die RAJ NEXUS lädt iPhone 18, Apple Watch und AirPods gleichzeitig – Qi2.2 mit bis zu 25W,"
+   },
+   {
+    "href": "/blog/matrix-iphone-18-case",
+    "text": "19.06.2026 MATRIX Carbon-Hülle iPhone 18 Pro & Pro Max – MagSafe Echte Carbon-Oberfläche auf Polycarbonat, MagSafe-kompatibel, präzise Passform. Die MATRIX Hüll"
+   },
+   {
+    "href": "/blog/bester-3in1-wireless-charger-schweiz-2026",
+    "text": "04.05.2026 Beste 3-in-1 Wireless Ladestation Schweiz 2026 – Qi2.2 Vergleich Drei Geräte, ein Ladegerät. RAJ NEXUS, Anker, Belkin & ESR im direkten Qi2.2-Verglei"
+   },
+   {
+    "href": "/3-in-1-ladestation-iphone-apple-watch-airpods",
+    "text": "03.05.2026 3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt Drei Geräte, ein Ladegerät. Worauf es bei einer 3-in-1 Ladestation für Appl"
+   },
+   {
+    "href": "/magsafe-ladestation-schweiz",
+    "text": "03.05.2026 MagSafe kompatible Ladestation Schweiz – was bedeutet das wirklich? Nicht alles was MagSafe-kompatibel heisst ist gleich gut. Was du wissen musst bev"
+   },
+   {
+    "href": "/iphone-standby-ladestation-schweiz",
+    "text": "03.05.2026 iPhone StandBy Modus – Die perfekte Ladestation StandBy ist Apples beste Nachttisch-Funktion. Was du brauchst um sie optimal zu nutzen. Artikel lesen"
+   },
+   {
+    "href": "/qi2-erklaert",
+    "text": "02.05.2026 Qi2 vs. Qi2.2 – Was ist der Unterschied? Qi2.2 ist der neue Standard. Was sich geändert hat und was das für dein iPhone bedeutet. Artikel lesen"
+   },
+   {
+    "href": "/vergleich",
+    "text": "02.05.2026 RAJ NEXUS vs. Belkin vs. Anker – Welcher lohnt sich? Direkter Vergleich der drei beliebtesten 3-in-1 Wireless Charger für iPhone. Qi2.2, Preis, Desig"
+   },
+   {
+    "href": "/kabelloses-laden-firmen-schweiz",
+    "text": "02.05.2026 Kabelloses Laden für Unternehmen – Sicherheit und Ordnung für Schweizer KMUs Mitarbeitende bringen eigene Ladekabel mit – ein unterschätztes Risiko. "
    }
   ]
  },
@@ -2053,7 +2312,8 @@
     "tag": "p",
     "text": "Sollte eine Bestimmung dieser AGB ganz oder teilweise unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt."
    }
-  ]
+  ],
+  "links": []
  },
  "/datenschutz": {
   "title": "Datenschutzerklärung | RAJ GmbH, Schweizer Marke für Apple Zubehör",
@@ -2397,7 +2657,8 @@
     "tag": "p",
     "text": "Diese Datenschutzerklärung ist integraler Bestandteil unserer Website und unseres Online‑Shops."
    }
-  ]
+  ],
+  "links": []
  },
  "/impressum": {
   "title": "Impressum | RAJ GmbH, Schweizer Marke für Apple Zubehör",
@@ -2513,7 +2774,8 @@
     "tag": "p",
     "text": "Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung des Urheberrechtsträgers im Voraus einzuholen."
    }
-  ]
+  ],
+  "links": []
  },
  "/blog/nexus-iphone-18-ladegeraet": {
   "title": "RAJ NEXUS – 3-in-1 Ladestation fürs iPhone 18 | Qi2.2 25W",
@@ -2608,7 +2870,8 @@
    },
    {
     "tag": "p",
-    "text": "Die NEXUS spielt nahtlos mit dem restlichen RAJ Zubehör zusammen. Unsere MATRIX Carbon-Hülle für iPhone 18 Pro und Pro Max ist zum Beispiel MagSafe-kompatibel – Hülle drauflassen, iPhone auflegen, laden. Alles aus einer Hand, alles aufeinander abgestimmt."
+    "text": "Die NEXUS spielt nahtlos mit dem restlichen RAJ Zubehör zusammen. Unsere MATRIX Carbon-Hülle für iPhone 18 Pro und Pro Max ist zum Beispiel MagSafe-kompatibel – Hülle drauflassen, iPhone auflegen, laden. Alles aus einer Hand, alles aufeinander abgestimmt.",
+    "html": "Die NEXUS spielt nahtlos mit dem restlichen RAJ Zubehör zusammen. Unsere <a href=\"/matrix\">MATRIX Carbon-Hülle</a> für iPhone 18 Pro und Pro Max ist zum Beispiel MagSafe-kompatibel – Hülle drauflassen, iPhone auflegen, laden. Alles aus einer Hand, alles aufeinander abgestimmt."
    },
    {
     "tag": "h2",
@@ -2624,7 +2887,14 @@
    },
    {
     "tag": "p",
-    "text": "Wer eine Ladelösung fürs iPhone 18 sucht, die schnell lädt (Qi2.2, 25W), MagSafe unterstützt und gleichzeitig Apple Watch und AirPods versorgt, findet in der RAJ NEXUS eine durchdachte, aufgeräumte Antwort. Ein Ladeplatz für dein ganzes Apple-Setup – aus einer Schweizer Marke."
+    "text": "Wer eine Ladelösung fürs iPhone 18 sucht, die schnell lädt (Qi2.2, 25W), MagSafe unterstützt und gleichzeitig Apple Watch und AirPods versorgt, findet in der RAJ NEXUS eine durchdachte, aufgeräumte Antwort. Ein Ladeplatz für dein ganzes Apple-Setup – aus einer Schweizer Marke.",
+    "html": "Wer eine Ladelösung fürs iPhone 18 sucht, die schnell lädt (Qi2.2, 25W), MagSafe unterstützt und gleichzeitig Apple Watch und AirPods versorgt, findet in der <a href=\"/nexus\">RAJ NEXUS</a> eine durchdachte, aufgeräumte Antwort. Ein Ladeplatz für dein ganzes Apple-Setup – aus einer Schweizer Marke."
+   }
+  ],
+  "links": [
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS ansehen"
    }
   ]
  },
@@ -2677,7 +2947,8 @@
    },
    {
     "tag": "p",
-    "text": "Die MATRIX Hülle ist MagSafe-kompatibel. Das heisst: MagSafe-Zubehör hält magnetisch, und du kannst dein iPhone 18 Pro oder Pro Max kabellos laden, ohne die Hülle jedes Mal abzunehmen. Einfach auflegen und laden – zum Beispiel auf der RAJ NEXUS 3-in-1 Ladestation, die iPhone, Apple Watch und AirPods gleichzeitig an einem Platz lädt."
+    "text": "Die MATRIX Hülle ist MagSafe-kompatibel. Das heisst: MagSafe-Zubehör hält magnetisch, und du kannst dein iPhone 18 Pro oder Pro Max kabellos laden, ohne die Hülle jedes Mal abzunehmen. Einfach auflegen und laden – zum Beispiel auf der RAJ NEXUS 3-in-1 Ladestation, die iPhone, Apple Watch und AirPods gleichzeitig an einem Platz lädt.",
+    "html": "Die MATRIX Hülle ist MagSafe-kompatibel. Das heisst: MagSafe-Zubehör hält magnetisch, und du kannst dein iPhone 18 Pro oder Pro Max kabellos laden, ohne die Hülle jedes Mal abzunehmen. Einfach auflegen und laden – zum Beispiel auf der <a href=\"/nexus\">RAJ NEXUS 3-in-1 Ladestation</a>, die iPhone, Apple Watch und AirPods gleichzeitig an einem Platz lädt."
    },
    {
     "tag": "h2",
@@ -2717,7 +2988,8 @@
    },
    {
     "tag": "p",
-    "text": "Ein Case ist für uns nie ein Einzelstück – es ist Teil deines Apple-Setups. Weil die MATRIX MagSafe-kompatibel ist, arbeitet sie nahtlos mit deinem restlichen Zubehör zusammen, allen voran der RAJ NEXUS 3-in-1 Ladestation für iPhone, Apple Watch und AirPods."
+    "text": "Ein Case ist für uns nie ein Einzelstück – es ist Teil deines Apple-Setups. Weil die MATRIX MagSafe-kompatibel ist, arbeitet sie nahtlos mit deinem restlichen Zubehör zusammen, allen voran der RAJ NEXUS 3-in-1 Ladestation für iPhone, Apple Watch und AirPods.",
+    "html": "Ein Case ist für uns nie ein Einzelstück – es ist Teil deines Apple-Setups. Weil die MATRIX MagSafe-kompatibel ist, arbeitet sie nahtlos mit deinem restlichen Zubehör zusammen, allen voran der <a href=\"/nexus\">RAJ NEXUS 3-in-1 Ladestation</a> für iPhone, Apple Watch und AirPods."
    },
    {
     "tag": "p",
@@ -2733,7 +3005,8 @@
    },
    {
     "tag": "p",
-    "text": "Wenn du für dein iPhone 18 Pro oder iPhone 18 Pro Max eine Hülle suchst, die hochwertig aussieht, gut in der Hand liegt, MagSafe unterstützt und zu deinem restlichen Setup passt, bist du bei der MATRIX richtig."
+    "text": "Wenn du für dein iPhone 18 Pro oder iPhone 18 Pro Max eine Hülle suchst, die hochwertig aussieht, gut in der Hand liegt, MagSafe unterstützt und zu deinem restlichen Setup passt, bist du bei der MATRIX richtig.",
+    "html": "Wenn du für dein iPhone 18 Pro oder iPhone 18 Pro Max eine Hülle suchst, die hochwertig aussieht, gut in der Hand liegt, MagSafe unterstützt und zu deinem restlichen Setup passt, bist du bei der <a href=\"/matrix\">MATRIX</a> richtig."
    },
    {
     "tag": "h2",
@@ -2745,7 +3018,14 @@
    },
    {
     "tag": "p",
-    "text": "Weiterlesen: Passt eine iPhone 17 Pro Hülle aufs iPhone 18 Pro?"
+    "text": "Weiterlesen: Passt eine iPhone 17 Pro Hülle aufs iPhone 18 Pro?",
+    "html": "Weiterlesen: <a href=\"/blog/iphone-17-pro-huelle-iphone-18-pro\">Passt eine iPhone 17 Pro Hülle aufs iPhone 18 Pro?</a>"
+   }
+  ],
+  "links": [
+   {
+    "href": "/matrix",
+    "text": "MATRIX Hülle ansehen"
    }
   ]
  },
@@ -3017,6 +3297,16 @@
     "tag": "p",
     "text": "RAJ ist eine Schweizer Consumer Electronics Marke aus Weinfelden, Thurgau. PRÄZISION · BESTÄNDIGKEIT · CHARAKTER."
    }
+  ],
+  "links": [
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS sichern – CHF 99"
+   },
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS bestellen"
+   }
   ]
  },
  "/3-in-1-ladestation-iphone-apple-watch-airpods": {
@@ -3036,9 +3326,9 @@
   "twitterTitle": "3-in-1 Ladestation iPhone Apple Watch AirPods Schweiz | RAJ",
   "twitterDescription": "Alle drei Apple-Geräte gleichzeitig laden: worauf es bei einer 3-in-1 Ladestation für iPhone, Apple Watch und AirPods ankommt. Mit dem Qi2.2 zertifizierten RAJ NEXUS.",
   "twitterImage": "https://raj.ch/__l5e/assets-v1/cdddfd2f-1578-429b-ae0b-b80fb4355cd5/raj-nexus-share.jpg",
-  "h1": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods – die beste Lösung 2026",
+  "h1": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt",
   "jsonLd": [
-   "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"3-in-1 Ladestation iPhone Apple Watch AirPods – die beste Lösung 2026\",\"description\":\"Drei Geräte, ein Ladegerät. Die beste 3-in-1 Ladestation für Apple-Nutzer in der Schweiz.\",\"datePublished\":\"2026-05-03\",\"dateModified\":\"2026-05-03\",\"author\":{\"@type\":\"Organization\",\"name\":\"RAJ\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"RAJ\",\"url\":\"https://raj.ch\"},\"url\":\"https://raj.ch/3-in-1-ladestation-iphone-apple-watch-airpods\",\"image\":[\"https://raj.ch/__l5e/assets-v1/97f0b3a9-fba5-4a82-b109-6c82e5582779/nexus-hero-v2-1200w.webp\",\"https://raj.ch/__l5e/assets-v1/cdddfd2f-1578-429b-ae0b-b80fb4355cd5/raj-nexus-share.jpg\"]}",
+   "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt\",\"description\":\"Drei Geräte, ein Ladegerät. Worauf es bei einer 3-in-1 Ladestation für Apple-Nutzer in der Schweiz ankommt.\",\"datePublished\":\"2026-05-03\",\"dateModified\":\"2026-05-03\",\"author\":{\"@type\":\"Organization\",\"name\":\"RAJ\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"RAJ\",\"url\":\"https://raj.ch\"},\"url\":\"https://raj.ch/3-in-1-ladestation-iphone-apple-watch-airpods\",\"image\":[\"https://raj.ch/__l5e/assets-v1/97f0b3a9-fba5-4a82-b109-6c82e5582779/nexus-hero-v2-1200w.webp\",\"https://raj.ch/__l5e/assets-v1/cdddfd2f-1578-429b-ae0b-b80fb4355cd5/raj-nexus-share.jpg\"]}",
    "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://raj.ch\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://raj.ch/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"3-in-1 Ladestation iPhone Apple Watch AirPods 2026\",\"item\":\"https://raj.ch/3-in-1-ladestation-iphone-apple-watch-airpods\"}]}"
   ],
   "blocks": [
@@ -3048,7 +3338,7 @@
    },
    {
     "tag": "h1",
-    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods – die beste Lösung 2026"
+    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt"
    },
    {
     "tag": "h2",
@@ -3088,7 +3378,7 @@
    },
    {
     "tag": "h2",
-    "text": "Die beste 3-in-1 Ladestation in der Schweiz 2026"
+    "text": "Der RAJ NEXUS im Überblick"
    },
    {
     "tag": "h2",
@@ -3097,6 +3387,31 @@
    {
     "tag": "p",
     "text": "Für iPhone-Nutzer in der Schweiz, die alle drei Apple-Geräte täglich laden: Der RAJ NEXUS unterstützt Qi2.2 und lädt iPhone, Apple Watch und AirPods gleichzeitig, mit Schweizer Support aus dem Thurgau. Faltbar, kompakt, für Nachttisch und Schreibtisch."
+   },
+   {
+    "tag": "h2",
+    "text": "Mehr erfahren"
+   },
+   {
+    "tag": "li",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation",
+    "html": "<a href=\"/nexus\">RAJ NEXUS: 3-in-1 Ladestation</a>"
+   },
+   {
+    "tag": "li",
+    "text": "3-in-1 Ladestationen im Vergleich",
+    "html": "<a href=\"/vergleich\">3-in-1 Ladestationen im Vergleich</a>"
+   },
+   {
+    "tag": "li",
+    "text": "iPhone StandBy und Ladestation",
+    "html": "<a href=\"/iphone-standby-ladestation-schweiz\">iPhone StandBy und Ladestation</a>"
+   }
+  ],
+  "links": [
+   {
+    "href": "/",
+    "text": "RAJ NEXUS kaufen – CHF 99"
    }
   ]
  },
@@ -3182,7 +3497,8 @@
    },
    {
     "tag": "p",
-    "text": "Quelle: Apple Support, https://support.apple.com/en-us/105047. Das iPhone 16e hat kein MagSafe und lädt über normales Qi. Mit anderen Ladestationen können die Werte abweichen. Das iPhone senkt die Leistung, wenn es warm wird."
+    "text": "Quelle: Apple Support, https://support.apple.com/en-us/105047. Das iPhone 16e hat kein MagSafe und lädt über normales Qi. Mit anderen Ladestationen können die Werte abweichen. Das iPhone senkt die Leistung, wenn es warm wird.",
+    "html": "Quelle: Apple Support, <a href=\"https://support.apple.com/en-us/105047\">https://support.apple.com/en-us/105047</a>. Das iPhone 16e hat kein MagSafe und lädt über normales Qi. Mit anderen Ladestationen können die Werte abweichen. Das iPhone senkt die Leistung, wenn es warm wird."
    },
    {
     "tag": "h2",
@@ -3210,11 +3526,13 @@
    },
    {
     "tag": "p",
-    "text": "Qi2 und Qi2.2 im Detail"
+    "text": "Qi2 und Qi2.2 im Detail",
+    "html": "<a href=\"/qi2-erklaert\">Qi2 und Qi2.2 im Detail</a>"
    },
    {
     "tag": "p",
-    "text": "3-in-1 Ladestationen im Vergleich"
+    "text": "3-in-1 Ladestationen im Vergleich",
+    "html": "<a href=\"/vergleich\">3-in-1 Ladestationen im Vergleich</a>"
    },
    {
     "tag": "h2",
@@ -3243,6 +3561,31 @@
    {
     "tag": "p",
     "text": "Auf raj.ch mit TWINT, Karte oder Apple Pay. Der Versand mit der Post ist gratis und dauert 2 bis 3 Werktage. Du hast 30 Tage gratis Rückgabe."
+   },
+   {
+    "tag": "h2",
+    "text": "Mehr erfahren"
+   },
+   {
+    "tag": "li",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation",
+    "html": "<a href=\"/nexus\">RAJ NEXUS: 3-in-1 Ladestation</a>"
+   },
+   {
+    "tag": "li",
+    "text": "Qi2 und Qi2.2 erklärt",
+    "html": "<a href=\"/qi2-erklaert\">Qi2 und Qi2.2 erklärt</a>"
+   },
+   {
+    "tag": "li",
+    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods",
+    "html": "<a href=\"/3-in-1-ladestation-iphone-apple-watch-airpods\">3-in-1 Ladestation für iPhone, Apple Watch und AirPods</a>"
+   }
+  ],
+  "links": [
+   {
+    "href": "/nexus",
+    "text": "RAJ NEXUS ansehen"
    }
   ]
  },
@@ -3336,6 +3679,31 @@
    {
     "tag": "p",
     "text": "Der RAJ NEXUS hält das iPhone präzise im richtigen Winkel für StandBy, lädt mit Qi2.2 für optimale Temperatur, und lädt gleichzeitig Apple Watch und AirPods. Ein Gerät, eine Lösung – für den Nachttisch oder Schreibtisch."
+   },
+   {
+    "tag": "h2",
+    "text": "Mehr erfahren"
+   },
+   {
+    "tag": "li",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation",
+    "html": "<a href=\"/nexus\">RAJ NEXUS: 3-in-1 Ladestation</a>"
+   },
+   {
+    "tag": "li",
+    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods",
+    "html": "<a href=\"/3-in-1-ladestation-iphone-apple-watch-airpods\">3-in-1 Ladestation für iPhone, Apple Watch und AirPods</a>"
+   },
+   {
+    "tag": "li",
+    "text": "MagSafe Ladestation: Kaufberatung",
+    "html": "<a href=\"/magsafe-ladestation-schweiz\">MagSafe Ladestation: Kaufberatung</a>"
+   }
+  ],
+  "links": [
+   {
+    "href": "/",
+    "text": "RAJ NEXUS entdecken"
    }
   ]
  },
@@ -3504,9 +3872,30 @@
    },
    {
     "tag": "p",
-    "text": "RAJ NEXUS ist einer der ersten Qi2.2-zertifizierten 3-in-1 Wireless Charger in der Schweiz. Mehr erfahren: raj.ch"
+    "text": "RAJ NEXUS ist einer der ersten Qi2.2-zertifizierten 3-in-1 Wireless Charger in der Schweiz. Mehr erfahren: raj.ch",
+    "html": "RAJ NEXUS ist einer der ersten Qi2.2-zertifizierten 3-in-1 Wireless Charger in der Schweiz. Mehr erfahren: <a href=\"/\">raj.ch</a>"
+   },
+   {
+    "tag": "h2",
+    "text": "Mehr erfahren"
+   },
+   {
+    "tag": "li",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation",
+    "html": "<a href=\"/nexus\">RAJ NEXUS: 3-in-1 Ladestation</a>"
+   },
+   {
+    "tag": "li",
+    "text": "MagSafe Ladestation: Kaufberatung",
+    "html": "<a href=\"/magsafe-ladestation-schweiz\">MagSafe Ladestation: Kaufberatung</a>"
+   },
+   {
+    "tag": "li",
+    "text": "3-in-1 Ladestationen im Vergleich",
+    "html": "<a href=\"/vergleich\">3-in-1 Ladestationen im Vergleich</a>"
    }
-  ]
+  ],
+  "links": []
  },
  "/vergleich": {
   "title": "3-in-1 Ladestation Vergleich: RAJ NEXUS, Belkin & Anker | RAJ",
@@ -3731,7 +4120,8 @@
    },
    {
     "tag": "p",
-    "text": "Die vier Ladestationen unterscheiden sich in Qi-Standard, Ladeleistung laut Herstellerangabe, Bauform und Support. Der RAJ NEXUS unterstützt den Qi2.2-Standard und ist faltbar, mit Support aus dem Thurgau. Belkin bietet in diesem Vergleich das BoostCharge Pro und das feste UltraCharge-Pro-Dock; der Anker MagGo Faltbar 3-in-1 (A2557) ist faltbar. Für die Auswahl sind die unterstützten Geräte, die Bauform und die Herstellerangaben zum jeweiligen Modell relevant."
+    "text": "Die vier Ladestationen unterscheiden sich in Qi-Standard, Ladeleistung laut Herstellerangabe, Bauform und Support. Der RAJ NEXUS unterstützt den Qi2.2-Standard und ist faltbar, mit Support aus dem Thurgau. Belkin bietet in diesem Vergleich das BoostCharge Pro und das feste UltraCharge-Pro-Dock; der Anker MagGo Faltbar 3-in-1 (A2557) ist faltbar. Für die Auswahl sind die unterstützten Geräte, die Bauform und die Herstellerangaben zum jeweiligen Modell relevant.",
+    "html": "Die vier Ladestationen unterscheiden sich in Qi-Standard, Ladeleistung laut Herstellerangabe, Bauform und Support. Der <a href=\"/nexus\">RAJ NEXUS</a> unterstützt den Qi2.2-Standard und ist faltbar, mit Support aus dem Thurgau. Belkin bietet in diesem Vergleich das BoostCharge Pro und das feste UltraCharge-Pro-Dock; der Anker MagGo Faltbar 3-in-1 (A2557) ist faltbar. Für die Auswahl sind die unterstützten Geräte, die Bauform und die Herstellerangaben zum jeweiligen Modell relevant."
    },
    {
     "tag": "p",
@@ -3747,104 +4137,33 @@
    },
    {
     "tag": "p",
-    "text": "Dieser Vergleich basiert auf Herstellerangaben zu den genannten Modellen. Wir haben keinen unabhängigen Labortest durchgeführt. Massgebend sind die Herstellerangaben zum jeweiligen Modell. Herstellerangaben zum Anker MagGo Faltbar 3-in-1 (A2557): Anker-Produktseite (A2557). Der RAJ NEXUS ist über raj.ch erhältlich."
+    "text": "Dieser Vergleich basiert auf Herstellerangaben zu den genannten Modellen. Wir haben keinen unabhängigen Labortest durchgeführt. Massgebend sind die Herstellerangaben zum jeweiligen Modell. Herstellerangaben zum Anker MagGo Faltbar 3-in-1 (A2557): Anker-Produktseite (A2557). Der RAJ NEXUS ist über raj.ch erhältlich.",
+    "html": "Dieser Vergleich basiert auf Herstellerangaben zu den genannten Modellen. Wir haben keinen unabhängigen Labortest durchgeführt. Massgebend sind die Herstellerangaben zum jeweiligen Modell. Herstellerangaben zum Anker MagGo Faltbar 3-in-1 (A2557): <a href=\"https://www.anker.com/de/products/a2557-maggo-qi2-kabellose-ladestation-magsafe-kompatibel\">Anker-Produktseite (A2557)</a>. Der RAJ NEXUS ist über <a href=\"/\">raj.ch</a> erhältlich."
+   },
+   {
+    "tag": "h2",
+    "text": "Mehr erfahren"
+   },
+   {
+    "tag": "li",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation",
+    "html": "<a href=\"/nexus\">RAJ NEXUS: 3-in-1 Ladestation</a>"
+   },
+   {
+    "tag": "li",
+    "text": "Qi2 und Qi2.2 erklärt",
+    "html": "<a href=\"/qi2-erklaert\">Qi2 und Qi2.2 erklärt</a>"
+   },
+   {
+    "tag": "li",
+    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods",
+    "html": "<a href=\"/3-in-1-ladestation-iphone-apple-watch-airpods\">3-in-1 Ladestation für iPhone, Apple Watch und AirPods</a>"
    }
-  ]
- },
- "/kabelloses-laden-buero-schweiz": {
-  "title": "Kabelloses Laden im Büro Schweiz – Kabelsalat eliminieren | RAJ",
-  "description": "Wie Schweizer KMUs mit kabellosen Ladestationen Ordnung auf den Schreibtisch bringen. Qi2.2, Swiss Support, Mengenpreise für Teams.",
-  "robots": "index, follow",
-  "canonical": "https://raj.ch/kabelloses-laden-buero-schweiz",
-  "ogTitle": "Kabelloses Laden im Büro Schweiz – Kabelsalat eliminieren | RAJ",
-  "ogDescription": "Wie Schweizer KMUs mit kabellosen Ladestationen Ordnung auf den Schreibtisch bringen. Qi2.2, Swiss Support, Mengenpreise für Teams.",
-  "ogUrl": "https://raj.ch/kabelloses-laden-buero-schweiz",
-  "ogImage": "https://raj.ch/__l5e/assets-v1/cdddfd2f-1578-429b-ae0b-b80fb4355cd5/raj-nexus-share.jpg",
-  "ogImageWidth": "1200",
-  "ogImageHeight": "630",
-  "ogImageType": "image/jpeg",
-  "ogImageAlt": "RAJ NEXUS 3-in-1 Wireless Charger für iPhone, Apple Watch und AirPods",
-  "ogType": "article",
-  "twitterTitle": "Kabelloses Laden im Büro Schweiz – Kabelsalat eliminieren | RAJ",
-  "twitterDescription": "Wie Schweizer KMUs mit kabellosen Ladestationen Ordnung auf den Schreibtisch bringen. Qi2.2, Swiss Support, Mengenpreise für Teams.",
-  "twitterImage": "https://raj.ch/__l5e/assets-v1/cdddfd2f-1578-429b-ae0b-b80fb4355cd5/raj-nexus-share.jpg",
-  "h1": "Kabelloses Laden im Büro – wie Schweizer KMUs Kabelsalat eliminieren",
-  "jsonLd": [
-   "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Kabelloses Laden im Büro Schweiz 2026\",\"datePublished\":\"2026-05-02\",\"dateModified\":\"2026-05-02\",\"author\":{\"@type\":\"Organization\",\"name\":\"RAJ\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"RAJ\",\"url\":\"https://raj.ch\"},\"url\":\"https://raj.ch/kabelloses-laden-buero-schweiz\"}",
-   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://raj.ch\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://raj.ch/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Kabelloses Laden im Büro Schweiz 2026\",\"item\":\"https://raj.ch/kabelloses-laden-buero-schweiz\"}]}"
   ],
-  "blocks": [
+  "links": [
    {
-    "tag": "p",
-    "text": "BUSINESS"
-   },
-   {
-    "tag": "h1",
-    "text": "Kabelloses Laden im Büro – wie Schweizer KMUs Kabelsalat eliminieren"
-   },
-   {
-    "tag": "p",
-    "text": "Zuletzt aktualisiert: Mai 2026"
-   },
-   {
-    "tag": "h2",
-    "text": "Das Problem in Schweizer Büros"
-   },
-   {
-    "tag": "p",
-    "text": "iPhone, Apple Watch und AirPods gehören heute zum Standard-Equipment vieler Mitarbeiter. Drei separate Kabel pro Desk bedeuten Unordnung, Zeitverlust beim Anschliessen und unnötigen Verschleiss. Multipliziert mit 10, 20 oder 50 Mitarbeitenden wird das schnell zum echten Problem."
-   },
-   {
-    "tag": "h2",
-    "text": "Die Lösung – ein Gerät pro Arbeitsplatz"
-   },
-   {
-    "tag": "p",
-    "text": "Ein Qi2.2-zertifizierter 3-in-1 Charger ersetzt alle drei Kabel. iPhone einfach hinlegen, Apple Watch einhängen, AirPods ablegen – alles lädt gleichzeitig, der Schreibtisch bleibt aufgeräumt. Kein Suchen, kein Einstecken, kein Kabelsalat."
-   },
-   {
-    "tag": "h2",
-    "text": "Warum RAJ NEXUS für Teams"
-   },
-   {
-    "tag": "li",
-    "text": "· Qi2.2-zertifiziert: neuester Standard, stabiles und kühles Laden"
-   },
-   {
-    "tag": "li",
-    "text": "· Swiss Brand: Support, Kommunikation und Abwicklung auf Deutsch in der Schweiz"
-   },
-   {
-    "tag": "li",
-    "text": "· Ein Gerät ersetzt drei Kabel pro Arbeitsplatz"
-   },
-   {
-    "tag": "li",
-    "text": "· Dezentes Design das zu jedem Büro passt"
-   },
-   {
-    "tag": "li",
-    "text": "· Mengenpreise für Teams und Unternehmen auf Anfrage"
-   },
-   {
-    "tag": "h2",
-    "text": "Für wen lohnt es sich?"
-   },
-   {
-    "tag": "p",
-    "text": "Ob 5 oder 500 Mitarbeitende – überall wo iPhones im Einsatz sind, macht kabelloses Laden Sinn. Besonders relevant für: KMUs mit Apple-Geräten, Co-Working Spaces, Empfangsbereiche, Konferenzräume und Home Office Setups."
-   },
-   {
-    "tag": "h2",
-    "text": "Jetzt anfragen"
-   },
-   {
-    "tag": "p",
-    "text": "Für Teamlösungen, Mengenpreise oder individuelle Beratung – melde dich direkt bei uns."
-   },
-   {
-    "tag": "p",
-    "text": "Wir antworten innerhalb von 24 Stunden. Auf Deutsch, aus der Schweiz."
+    "href": "/nexus",
+    "text": "RAJ NEXUS ansehen"
    }
   ]
  },
@@ -3867,8 +4186,8 @@
   "twitterImage": "https://raj.ch/__l5e/assets-v1/cdddfd2f-1578-429b-ae0b-b80fb4355cd5/raj-nexus-share.jpg",
   "h1": "Kabelloses Laden im Büro – warum Schweizer KMUs umdenken",
   "jsonLd": [
-   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://raj.ch\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://raj.ch/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Kabelloses Laden für Unternehmen Schweiz\",\"item\":\"https://raj.ch/kabelloses-laden-firmen-schweiz\"}]}",
    "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Kabelloses Laden für Unternehmen Schweiz\",\"datePublished\":\"2026-05-02\",\"dateModified\":\"2026-10-22\",\"author\":{\"@type\":\"Organization\",\"name\":\"RAJ\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"RAJ\",\"url\":\"https://raj.ch\"},\"url\":\"https://raj.ch/kabelloses-laden-firmen-schweiz\"}",
+   "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://raj.ch\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://raj.ch/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Kabelloses Laden für Unternehmen Schweiz\",\"item\":\"https://raj.ch/kabelloses-laden-firmen-schweiz\"}]}",
    "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Kann ich auf Rechnung bestellen?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja, für Firmenbestellungen auf Rechnung.\"}},{\"@type\":\"Question\",\"name\":\"Wie schnell wird geliefert?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"In der Regel innert weniger Werktage ab Lager in Weinfelden TG.\"}},{\"@type\":\"Question\",\"name\":\"Mit welchen Geräten ist der RAJ NEXUS kompatibel?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"iPhone 12 bis iPhone 18 Pro Max, Apple Watch sowie AirPods mit kabellosem Ladecase.\"}},{\"@type\":\"Question\",\"name\":\"Wer ist für Garantie und Support zuständig?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"RAJ direkt, persönlich und auf Deutsch.\"}}]}"
   ],
   "blocks": [
@@ -3890,7 +4209,8 @@
    },
    {
     "tag": "p",
-    "text": "Die Beratungsstelle für Brandverhütung (BFB) und das Eidgenössische Starkstrominspektorat (ESTI) weisen regelmässig auf Risiken durch ungeprüfte Elektrogeräte hin."
+    "text": "Die Beratungsstelle für Brandverhütung (BFB) und das Eidgenössische Starkstrominspektorat (ESTI) weisen regelmässig auf Risiken durch ungeprüfte Elektrogeräte hin.",
+    "html": "Die <a href=\"https://www.bfb-cipi.ch/\">Beratungsstelle für Brandverhütung (BFB)</a> und das <a href=\"https://www.esti.admin.ch/\">Eidgenössische Starkstrominspektorat (ESTI)</a> weisen regelmässig auf Risiken durch ungeprüfte Elektrogeräte hin."
    },
    {
     "tag": "p",
@@ -4027,6 +4347,31 @@
    {
     "tag": "p",
     "text": "founder@raj.ch · Antwort auf Deutsch, aus der Schweiz, innerhalb von 24h."
+   },
+   {
+    "tag": "h2",
+    "text": "Mehr erfahren"
+   },
+   {
+    "tag": "li",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation",
+    "html": "<a href=\"/nexus\">RAJ NEXUS: 3-in-1 Ladestation</a>"
+   },
+   {
+    "tag": "li",
+    "text": "3-in-1 Ladestation für iPhone, Apple Watch und AirPods",
+    "html": "<a href=\"/3-in-1-ladestation-iphone-apple-watch-airpods\">3-in-1 Ladestation für iPhone, Apple Watch und AirPods</a>"
+   },
+   {
+    "tag": "li",
+    "text": "3-in-1 Ladestationen im Vergleich",
+    "html": "<a href=\"/vergleich\">3-in-1 Ladestationen im Vergleich</a>"
+   }
+  ],
+  "links": [
+   {
+    "href": "/",
+    "text": "RAJ NEXUS entdecken"
    }
   ]
  },
@@ -4051,7 +4396,7 @@
   "jsonLd": [
    "{\"@context\":\"https://schema.org\",\"@type\":\"Article\",\"headline\":\"Passt eine iPhone 17 Pro Hülle auf das iPhone 18 Pro?\",\"datePublished\":\"2026-10-12\",\"dateModified\":\"2026-10-12\",\"author\":{\"@type\":\"Organization\",\"name\":\"RAJ Team\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"RAJ\",\"url\":\"https://raj.ch\"},\"url\":\"https://raj.ch/blog/iphone-17-pro-huelle-iphone-18-pro\",\"mainEntityOfPage\":\"https://raj.ch/blog/iphone-17-pro-huelle-iphone-18-pro\"}",
    "{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://raj.ch\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Blog\",\"item\":\"https://raj.ch/blog\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"iPhone 17 Pro Hülle auf iPhone 18 Pro\",\"item\":\"https://raj.ch/blog/iphone-17-pro-huelle-iphone-18-pro\"}]}",
-   "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Passt die RAJ MATRIX auf iPhone 17 Pro und iPhone 18 Pro?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Die RAJ MATRIX Carbon Hülle ist für das iPhone 17 Pro und das iPhone 18 Pro identisch. Es ist dieselbe Hülle, und sie sitzt an beiden Modellen gleich: Die Aussparungen für Kamera, Tasten und Anschluss liegen an derselben Stelle. Wenn du dein iPhone wechselst, kannst du deine MATRIX also weiterverwenden. Im Shop wählst du trotzdem dein genaues Modell aus. So können wir deine Bestellung eindeutig zuordnen und dir bei Fragen schneller helfen. Die Hülle gibt es in zwei Farben, Cherry Carbon und Onyx Carbon, beide mit goldfarbenen Knöpfen aus Aluminium.\"}},{\"@type\":\"Question\",\"name\":\"Und beim iPhone 17 Pro Max und 18 Pro Max?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Auch hier gilt: Die RAJ MATRIX für das iPhone 17 Pro Max passt genauso auf das iPhone 18 Pro Max. Beide Modelle nutzen dieselbe Hülle. Wichtig ist nur, dass du Pro und Pro Max nicht verwechselst. Die Pro Max Modelle sind grösser, eine Hülle für das Pro passt deshalb nicht auf das Pro Max und umgekehrt. Wenn du unsicher bist, welches Modell du hast, findest du die Bezeichnung auf deinem iPhone unter Einstellungen, Allgemein, Info. Dort steht der Modellname gleich in der ersten Zeile.\"}},{\"@type\":\"Question\",\"name\":\"Worauf solltest du bei Hüllen anderer Marken achten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bei Hüllen anderer Marken lohnt sich ein kurzer Check, bevor du eine alte Hülle auf ein neues iPhone ziehst oder eine neue bestellst. Achte vor allem auf vier Punkte. Erstens die Kameraaussparung: Sie muss das ganze Kameramodul frei lassen, sonst können dunkle Ränder auf Fotos entstehen. Zweitens die Aussparungen für die Tasten und für Camera Control, damit du alles normal bedienen kannst. Drittens den MagSafe-Magnetring, falls du kabellos laden oder Zubehör anbringen willst. Viertens die Kompatibilitätsliste des Herstellers. Steht dein Modell dort nicht ausdrücklich drauf, frag lieber nach, bevor du bestellst.\"}},{\"@type\":\"Question\",\"name\":\"Funktioniert kabelloses Laden durch die Hülle?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. In der RAJ MATRIX sind Magnete integriert, die Hülle ist MagSafe-kompatibel. Zum Laden musst du sie also nicht abnehmen. Auf einem Qi2.2-Ladegerät wie der RAJ NEXUS lädt dein iPhone durch die Hülle hindurch. Ein iPhone 16 oder neuer mit iOS 26 erreicht dabei bis zu 25 W, sofern das Netzteil genug Leistung liefert. Die Magnete sorgen ausserdem dafür, dass das iPhone sauber auf dem Ladegerät sitzt und nicht verrutscht. Das gilt genauso für MagSafe-Halterungen im Auto und anderes magnetisches Zubehör.\"}},{\"@type\":\"Question\",\"name\":\"Schützt die Hülle Kamera und Display?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Die RAJ MATRIX ist eine robuste Hartschale aus Polycarbonat mit echter Carbon-Oberfläche. Sie ist leicht, schlagfest und hat eine griffige Oberfläche, damit dir das iPhone nicht so leicht aus der Hand rutscht. Um Kamera und Display ist der Rand erhöht. Legst du das iPhone auf den Tisch, liegen also nicht die Kameralinsen oder das Glas direkt auf, sondern der Rand der Hülle. Das schützt im Alltag vor Kratzern. Trägst du dein iPhone oft zusammen mit Schlüsseln in der Tasche, empfehlen wir für das Display zusätzlich eine Schutzfolie.\"}},{\"@type\":\"Question\",\"name\":\"Was kostet die RAJ MATRIX und wie schnell ist sie da?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Die RAJ MATRIX kostet CHF 49.– statt CHF 59.–. Die aktuellen Preise für zwei Hüllen und das Set mit AirPods Case findest du auf der Produktseite. Der Versand innerhalb der Schweiz ist kostenlos, und die aktuelle Lieferzeit siehst du direkt auf der Produktseite. Gefällt dir die Hülle nicht, kannst du sie innerhalb von 30 Tagen zurückgeben, auch wenn du sie ausprobiert hast. Sie sollte einfach keine Gebrauchsspuren haben und in der Originalverpackung zurückkommen. Bezahlen kannst du mit TWINT, Apple Pay oder Karte.\"}}]}"
+   "{\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"Passt die RAJ MATRIX auf iPhone 17 Pro und iPhone 18 Pro?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. Die RAJ MATRIX Carbon Hülle ist für das iPhone 17 Pro und das iPhone 18 Pro identisch. Es ist dieselbe Hülle, und sie sitzt an beiden Modellen gleich: Die Aussparungen für Kamera, Tasten und Anschluss liegen an derselben Stelle. Wenn du dein iPhone wechselst, kannst du deine MATRIX also weiterverwenden. Im Shop wählst du trotzdem dein genaues Modell aus. So können wir deine Bestellung eindeutig zuordnen und dir bei Fragen schneller helfen. Die Hülle gibt es in zwei Farben, Cherry Carbon und Onyx Carbon, beide mit goldfarbenen Knöpfen aus Aluminium.\"}},{\"@type\":\"Question\",\"name\":\"Und beim iPhone 17 Pro Max und 18 Pro Max?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Auch hier gilt: Die RAJ MATRIX für das iPhone 17 Pro Max passt genauso auf das iPhone 18 Pro Max. Beide Modelle nutzen dieselbe Hülle. Wichtig ist nur, dass du Pro und Pro Max nicht verwechselst. Die Pro Max Modelle sind grösser, eine Hülle für das Pro passt deshalb nicht auf das Pro Max und umgekehrt. Wenn du unsicher bist, welches Modell du hast, findest du die Bezeichnung auf deinem iPhone unter Einstellungen, Allgemein, Info. Dort steht der Modellname gleich in der ersten Zeile.\"}},{\"@type\":\"Question\",\"name\":\"Worauf solltest du bei Hüllen anderer Marken achten?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Bei Hüllen anderer Marken lohnt sich ein kurzer Check, bevor du eine alte Hülle auf ein neues iPhone ziehst oder eine neue bestellst. Achte vor allem auf vier Punkte. Erstens die Kameraaussparung: Sie muss das ganze Kameramodul frei lassen, sonst können dunkle Ränder auf Fotos entstehen. Zweitens die Aussparungen für die Tasten und für Camera Control, damit du alles normal bedienen kannst. Drittens den MagSafe-Magnetring, falls du kabellos laden oder Zubehör anbringen willst. Viertens die Kompatibilitätsliste des Herstellers. Steht dein Modell dort nicht ausdrücklich drauf, frag lieber nach, bevor du bestellst.\"}},{\"@type\":\"Question\",\"name\":\"Funktioniert kabelloses Laden durch die Hülle?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Ja. In der RAJ MATRIX sind Magnete integriert, die Hülle ist MagSafe-kompatibel. Zum Laden musst du sie also nicht abnehmen. Auf einem Qi2.2-Ladegerät wie der RAJ NEXUS lädt dein iPhone durch die Hülle hindurch. Ein iPhone 16 oder neuer mit iOS 26 erreicht dabei bis zu 25 W, sofern das Netzteil genug Leistung liefert. Die Magnete sorgen ausserdem dafür, dass das iPhone sauber auf dem Ladegerät sitzt und nicht verrutscht. Das gilt genauso für MagSafe-Halterungen im Auto und anderes magnetisches Zubehör.\"}},{\"@type\":\"Question\",\"name\":\"Schützt die Hülle Kamera und Display?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Die RAJ MATRIX ist eine robuste Hartschale aus Polycarbonat mit echter Carbon-Oberfläche. Sie ist leicht, schlagfest und hat eine griffige Oberfläche, damit dir das iPhone nicht so leicht aus der Hand rutscht. Um Kamera und Display ist der Rand erhöht. Legst du das iPhone auf den Tisch, liegen also nicht die Kameralinsen oder das Glas direkt auf, sondern der Rand der Hülle. Das schützt im Alltag vor Kratzern. Trägst du dein iPhone oft zusammen mit Schlüsseln in der Tasche, empfehlen wir für das Display zusätzlich eine Schutzfolie.\"}},{\"@type\":\"Question\",\"name\":\"Was kostet die RAJ MATRIX und wie schnell ist sie da?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Den aktuellen Preis findest du auf der Produktseite. Das passende AirPods Case für AirPods 4 und 5 ist gratis dazu. Der Versand innerhalb der Schweiz ist kostenlos, und die aktuelle Lieferzeit siehst du direkt auf der Produktseite. Gefällt dir die Hülle nicht, kannst du sie innerhalb von 30 Tagen zurückgeben, auch wenn du sie ausprobiert hast. Sie sollte einfach keine Gebrauchsspuren haben und in der Originalverpackung zurückkommen. Bezahlen kannst du mit TWINT, Apple Pay oder Karte.\"}}]}"
   ],
   "blocks": [
    {
@@ -4116,7 +4461,7 @@
    },
    {
     "tag": "p",
-    "text": "Die RAJ MATRIX kostet CHF 49.– statt CHF 59.–. Die aktuellen Preise für zwei Hüllen und das Set mit AirPods Case findest du auf der Produktseite. Der Versand innerhalb der Schweiz ist kostenlos, und die aktuelle Lieferzeit siehst du direkt auf der Produktseite. Gefällt dir die Hülle nicht, kannst du sie innerhalb von 30 Tagen zurückgeben, auch wenn du sie ausprobiert hast. Sie sollte einfach keine Gebrauchsspuren haben und in der Originalverpackung zurückkommen. Bezahlen kannst du mit TWINT, Apple Pay oder Karte."
+    "text": "Den aktuellen Preis findest du auf der Produktseite. Das passende AirPods Case für AirPods 4 und 5 ist gratis dazu. Der Versand innerhalb der Schweiz ist kostenlos, und die aktuelle Lieferzeit siehst du direkt auf der Produktseite. Gefällt dir die Hülle nicht, kannst du sie innerhalb von 30 Tagen zurückgeben, auch wenn du sie ausprobiert hast. Sie sollte einfach keine Gebrauchsspuren haben und in der Originalverpackung zurückkommen. Bezahlen kannst du mit TWINT, Apple Pay oder Karte."
    },
    {
     "tag": "h2",
@@ -4132,11 +4477,33 @@
    },
    {
     "tag": "p",
-    "text": "CHF 49.– statt CHF 59.–"
+    "text": "Quelle: Apple: iPhone Modelle vergleichen",
+    "html": "Quelle: <a href=\"https://www.apple.com/chde/iphone/compare/\">Apple: iPhone Modelle vergleichen</a>"
    },
    {
-    "tag": "p",
-    "text": "Quelle: Apple: iPhone Modelle vergleichen"
+    "tag": "h2",
+    "text": "Mehr erfahren"
+   },
+   {
+    "tag": "li",
+    "text": "RAJ NEXUS: 3-in-1 Ladestation",
+    "html": "<a href=\"/nexus\">RAJ NEXUS: 3-in-1 Ladestation</a>"
+   },
+   {
+    "tag": "li",
+    "text": "MagSafe Ladestation: Kaufberatung",
+    "html": "<a href=\"/magsafe-ladestation-schweiz\">MagSafe Ladestation: Kaufberatung</a>"
+   },
+   {
+    "tag": "li",
+    "text": "Qi2 und Qi2.2 erklärt",
+    "html": "<a href=\"/qi2-erklaert\">Qi2 und Qi2.2 erklärt</a>"
+   }
+  ],
+  "links": [
+   {
+    "href": "/matrix",
+    "text": "Zur MATRIX"
    }
   ]
  },
@@ -4172,6 +4539,24 @@
     "tag": "p",
     "text": "Die Dokumente öffnen sich in einem neuen Tab."
    }
+  ],
+  "links": [
+   {
+    "href": "/manuals/RAJ_Nexus_3-in-1_Wireless_Charger_Manual_DE.pdf",
+    "text": "Benutzerhandbuch Deutsch · PDF"
+   },
+   {
+    "href": "/manuals/RAJ_Nexus_3-in-1_Wireless_Charger_Manual_EN.pdf",
+    "text": "User Manual English · PDF"
+   },
+   {
+    "href": "/manuals/RAJ_Nexus_3-in-1_Wireless_Charger_Manual_FR.pdf",
+    "text": "Manuel utilisateur Français · PDF"
+   },
+   {
+    "href": "/manuals/RAJ_Nexus_3-in-1_Wireless_Charger_Manual_IT.pdf",
+    "text": "Manuale utente Italiano · PDF"
+   }
   ]
  },
  "/dokumente": {
@@ -4205,6 +4590,24 @@
    {
     "tag": "p",
     "text": "Die Dokumente öffnen sich in einem neuen Tab."
+   }
+  ],
+  "links": [
+   {
+    "href": "/manuals/RAJ_Nexus_3-in-1_Wireless_Charger_Manual_DE.pdf",
+    "text": "Benutzerhandbuch Deutsch · PDF"
+   },
+   {
+    "href": "/manuals/RAJ_Nexus_3-in-1_Wireless_Charger_Manual_EN.pdf",
+    "text": "User Manual English · PDF"
+   },
+   {
+    "href": "/manuals/RAJ_Nexus_3-in-1_Wireless_Charger_Manual_FR.pdf",
+    "text": "Manuel utilisateur Français · PDF"
+   },
+   {
+    "href": "/manuals/RAJ_Nexus_3-in-1_Wireless_Charger_Manual_IT.pdf",
+    "text": "Manuale utente Italiano · PDF"
    }
   ]
  },
@@ -4316,7 +4719,8 @@
     "tag": "p",
     "text": "RAJ APEX kommt mit 3 Jahre Garantie ab Kaufdatum."
    }
-  ]
+  ],
+  "links": []
  },
  "/launch": {
   "title": "RAJ NEXUS — 3-in-1 Qi2 Wireless Charger | Swiss Brand",
@@ -4479,6 +4883,12 @@
    {
     "tag": "h2",
     "text": "Dein Platz wartet."
+   }
+  ],
+  "links": [
+   {
+    "href": "/",
+    "text": "RAJ — Home"
    }
   ]
  },
@@ -4643,6 +5053,12 @@
    {
     "tag": "h2",
     "text": "Dein Platz wartet."
+   }
+  ],
+  "links": [
+   {
+    "href": "/",
+    "text": "RAJ — Home"
    }
   ]
  },
@@ -4914,6 +5330,7 @@
     "tag": "p",
     "text": "RAJ ist eine Schweizer Consumer Electronics Marke aus Weinfelden, Thurgau. PRÄZISION · BESTÄNDIGKEIT · CHARAKTER."
    }
-  ]
+  ],
+  "links": []
  }
 }

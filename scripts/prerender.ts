@@ -10,6 +10,7 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { FOOTER_COLUMNS, HEADER_LINKS } from "../src/content/site-nav";
 
 export interface RouteSnapshot {
   title: string;
@@ -30,7 +31,10 @@ export interface RouteSnapshot {
   twitterImage: string | null;
   h1: string | null;
   jsonLd: string[];
-  blocks: { tag: string; text: string }[];
+  /** html: escaped text with real <a href> for links inside the block. */
+  blocks: { tag: string; text: string; html?: string }[];
+  /** Links from cards and buttons that sit outside the captured text blocks. */
+  links?: { href: string; text: string }[];
 }
 
 const MAX_PRERENDER_PAGES = 500;
@@ -39,7 +43,7 @@ export function loadSnapshot(root: string): Record<string, RouteSnapshot> {
   try {
     const raw = readFileSync(path.resolve(root, "src/content/prerender-snapshot.json"), "utf8");
     const all = JSON.parse(raw) as Record<string, RouteSnapshot>;
-    return Object.fromEntries(Object.entries(all).filter(([route]) => route !== "/shop").slice(0, MAX_PRERENDER_PAGES));
+    return Object.fromEntries(Object.entries(all).filter(([route]) => !RETIRED_ROUTES[route]).slice(0, MAX_PRERENDER_PAGES));
   } catch {
     return {};
   }
@@ -49,8 +53,13 @@ export function loadSnapshot(root: string): Record<string, RouteSnapshot> {
  * Retired routes: hosting has no HTTP 301, so crawlers get a standalone
  * noindex page that refreshes to the replacement. No app bundle, no JSON-LD.
  */
-export const RETIRED_ROUTES: Record<string, { to: string; label: string }> = {
-  "/shop": { to: "/nexus", label: "RAJ NEXUS ansehen" },
+export const RETIRED_ROUTES: Record<string, { to: string; label: string; title: string }> = {
+  "/shop": { to: "/nexus", label: "RAJ NEXUS ansehen", title: "RAJ NEXUS" },
+  "/kabelloses-laden-buero-schweiz": {
+    to: "/kabelloses-laden-firmen-schweiz",
+    label: "Kabelloses Laden für Firmen",
+    title: "Kabelloses Laden für Firmen",
+  },
 };
 
 export function renderRetiredHtml(route: string): string | null {
@@ -61,7 +70,7 @@ export function renderRetiredHtml(route: string): string | null {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RAJ NEXUS</title>
+    <title>${r.title}</title>
     <meta name="robots" content="noindex, follow" />
     <link rel="canonical" href="https://raj.ch${r.to}" />
     <meta http-equiv="refresh" content="0; url=${r.to}" />
@@ -80,6 +89,8 @@ export function normalizeRoute(url: string | undefined): string {
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+const link = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
 
 const HEAD_TAG_PATTERNS: RegExp[] = [
   /<title>[\s\S]*?<\/title>\s*/,
@@ -149,10 +160,18 @@ export function renderRouteHtml(html: string, snap: RouteSnapshot): string {
     if (b.tag === "li" && !inList) { body.push("<ul>"); inList = true; }
     if (b.tag !== "li" && inList) { body.push("</ul>"); inList = false; }
     const tag = ["h1", "h2", "h3", "li"].includes(b.tag) ? (b.tag === "h1" ? "h2" : b.tag) : "p";
-    body.push(`<${tag}>${esc(b.text)}</${tag}>`);
+    body.push(`<${tag}>${b.html ?? esc(b.text)}</${tag}>`);
   }
   if (inList) body.push("</ul>");
-  const noscript = `<noscript>\n      <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:sans-serif;color:#333;">\n        ${body.join("\n        ")}\n      </div>\n    </noscript>`;
+  if (snap.links?.length) {
+    body.push(`<ul>${snap.links.map((l) => `<li>${link(l.href, l.text)}</li>`).join("")}</ul>`);
+  }
+  // Same menu and footer links as the React Header/Footer (shared site-nav source).
+  const header = `<nav aria-label="Hauptmenü">${HEADER_LINKS.map((l) => link(l.href, l.label)).join(" ")}</nav>`;
+  const footer = `<footer>${FOOTER_COLUMNS.map(
+    (c) => `<h4>${esc(c.title)}</h4><ul>${c.links.map((l) => `<li>${link(l.href, l.label)}</li>`).join("")}</ul>`,
+  ).join("")}</footer>`;
+  const noscript = `<noscript>\n      <div style="max-width:800px;margin:0 auto;padding:40px 20px;font-family:sans-serif;color:#333;">\n        ${[header, ...body, footer].join("\n        ")}\n      </div>\n    </noscript>`;
   out = out.replace(/<noscript>\s*<div style="max-width:800px[\s\S]*?<\/noscript>/, noscript);
   return out;
 }

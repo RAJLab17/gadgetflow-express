@@ -11,6 +11,7 @@ import { useQuickBuy } from "@/hooks/useQuickBuy";
 import { useBlackWeek } from "@/hooks/useBlackWeek";
 import "@/styles/black-week.css";
 import "@/styles/site-header.css";
+import { PRODUCT_LINKS } from "@/content/site-nav";
 import logo from "@/assets/logo-new-400w.webp";
 
 const Header = ({ bottomSlot, topSlot }: { bottomSlot?: React.ReactNode; topSlot?: React.ReactNode } = {}) => {
@@ -181,21 +182,45 @@ const Header = ({ bottomSlot, topSlot }: { bottomSlot?: React.ReactNode; topSlot
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-4 lg:gap-10 whitespace-nowrap">
-            <Link
-              to="/produkte"
-              className="relative hdr-text text-sm font-medium text-foreground/80 hover:text-foreground transition-colors duration-300 group"
-            >
-              {t("header.product")}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-            </Link>
+            <div className="relative group">
+              <Link
+                to="/produkte"
+                className="relative hdr-text text-sm font-medium text-foreground/80 hover:text-foreground transition-colors duration-300"
+              >
+                {t("header.product")}
+                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
+              </Link>
+              <div className="absolute left-0 top-full hidden pt-4 group-hover:block group-focus-within:block">
+                <ul
+                  className={`min-w-[200px] rounded-md border py-2 shadow-elegant ${
+                    isDarkPage ? "bg-[#0a0908] border-white/10" : "bg-background border-border/50"
+                  }`}
+                >
+                  {PRODUCT_LINKS.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        to={link.href}
+                        className="block px-4 py-2 text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
 
-            <button
-              onClick={() => handleNavClick("#ecosystem")}
+            <a
+              href="/#ecosystem"
+              onClick={(event) => {
+                event.preventDefault();
+                handleNavClick("#ecosystem");
+              }}
               className="relative hdr-text text-sm font-medium text-foreground/80 hover:text-foreground transition-colors duration-300 group"
             >
               Ecosystem
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full" />
-            </button>
+            </a>
 
             <Link
               to="/blog"
@@ -269,8 +294,8 @@ const Header = ({ bottomSlot, topSlot }: { bottomSlot?: React.ReactNode; topSlot
           >
             <div className="py-6 space-y-1">
               {[
-                { label: t("header.product"), to: "/produkte" },
-                { label: "Ecosystem", action: () => handleNavClick("#ecosystem") },
+                { label: t("header.product"), to: "/produkte", children: PRODUCT_LINKS },
+                { label: "Ecosystem", href: "/#ecosystem", action: () => handleNavClick("#ecosystem") },
                 { label: "Blog", to: "/blog" },
                 { label: "FAQ", to: "/faq" },
                 { label: t("header.about"), to: "/about" },
@@ -290,14 +315,29 @@ const Header = ({ bottomSlot, topSlot }: { bottomSlot?: React.ReactNode; topSlot
                       <span style={{ color: "#9b6b3f" }}>→</span>
                     </Link>
                   ) : (
-                    <button
-                      onClick={item.action}
+                    <a
+                      href={item.href}
+                      onClick={(event) => {
+                        event.preventDefault();
+                        item.action?.();
+                      }}
                       className="flex items-center justify-between w-full py-4 border-b border-white/10 font-light tracking-wide [color:#E8DCC4!important] hover:[color:#c8946b!important] transition-colors text-left text-[18px]"
                     >
                       <span>{item.label}</span>
                       <span style={{ color: "#9b6b3f" }}>→</span>
-                    </button>
+                    </a>
                   )}
+                  {item.children?.map((child) => (
+                    <Link
+                      key={child.href}
+                      to={child.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex items-center justify-between py-3 pl-4 border-b border-white/10 font-light tracking-wide [color:#E8DCC4!important] hover:[color:#c8946b!important] transition-colors text-[15px]"
+                    >
+                      <span>{child.label}</span>
+                      <span style={{ color: "#9b6b3f" }}>→</span>
+                    </Link>
+                  ))}
                 </div>
               ))}
 

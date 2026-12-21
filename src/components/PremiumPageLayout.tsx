@@ -4,6 +4,8 @@ import { shareImages, shareImageTags } from "@/lib/shareImages";
 import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { Link } from "react-router-dom";
+import { MORE_LINKS } from "@/content/site-nav";
 
 interface PremiumPageLayoutProps {
   title: string;
@@ -46,6 +48,7 @@ const PremiumPageLayout = ({
   jsonLd,
 }: PremiumPageLayoutProps) => {
   const maxW = width === "wide" ? "max-w-4xl" : "max-w-2xl";
+  const moreLinks = canonical ? MORE_LINKS[canonical.replace("https://raj.ch", "")] : undefined;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
@@ -181,6 +184,18 @@ const PremiumPageLayout = ({
               >
                 {children}
               </motion.div>
+              {moreLinks && (
+                <section className="mt-12 border-t border-border/60 pt-8">
+                  <h2 className="text-2xl md:text-3xl font-light tracking-tight text-foreground mb-5">Mehr erfahren</h2>
+                  <ul className="space-y-3 font-light">
+                    {moreLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link to={link.href} className="underline underline-offset-4 hover:text-primary">{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
             </div>
           </section>
         </main>

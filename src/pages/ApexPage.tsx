@@ -5,6 +5,7 @@ import { Car, Wind, Mail, Loader2, Check, ArrowRight, RotateCcw, Truck } from "l
 import { trackMetaEvent } from "@/lib/meta-pixel";
 import { useViewContent } from "@/hooks/useViewContent";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import NexusTrustBar from "@/components/nexus/NexusTrustBar";
 import Qi2CertifiedBadge from "@/components/nexus/Qi2CertifiedBadge";
 import { breadcrumbJsonLd } from "@/lib/schemas";
@@ -460,6 +461,7 @@ const ApexPage = () => {
           </div>
         </section>
       </main>
+      <Footer />
     </>
   );
 };

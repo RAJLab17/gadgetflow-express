@@ -7,6 +7,7 @@ import { useProductReviews } from "@/hooks/useProductReviews";
 import { holdReviewsUntilImage, releaseReviews } from "@/lib/reviewLoadGate";
 import { reviewSchema } from "@/lib/reviewProducts";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { shareImages, shareImageTags } from "@/lib/shareImages";
 import { Layers, Sparkles, Magnet, LockKeyhole, Loader2, X, Truck, RotateCcw, MapPin, PencilRuler } from "lucide-react";
@@ -399,7 +400,7 @@ const MatrixPage = () => {
           <section className="mx-purchase">
             <MatrixGallery src={gallerySrc} finish={caseId} alt={galleryAlt} onFirstLoad={warmVariantImages}/>
             <div className="mx-options">
-              <div>{blackWeek && <p className="bw-product-label">Black Week · {chfShort(liveSingle).replace(/\.–$/, "")} + AirPods Case gratis</p>}<div className="mx-heading"><div><h1>MATRIX</h1><p className="mx-subtitle">MagSafe Hülle aus echtem Carbon</p></div><div className="mx-price"><span className="discount-price">{chf(currentTotal)}<DiscountBadge product={singleVariant}/></span><small className="bw-price-note">AirPods Case im Wert von {chf(liveAp)} gratis dazu, für AirPods 4 und 5</small>{comparison !== null && <small className="bw-price-note"><PriceComparison product={singleVariant}/></small>}</div></div>
+              <div>{blackWeek && <p className="bw-product-label">Black Week · {chfShort(liveSingle).replace(/\.–$/, "")} + AirPods Case gratis</p>}<div className="mx-heading"><div><div className="mx-title">MATRIX</div><h1 className="mx-subtitle">RAJ MATRIX: MagSafe Carbon-Hülle für iPhone 17 Pro und 18 Pro</h1></div><div className="mx-price"><span className="discount-price">{chf(currentTotal)}<DiscountBadge product={singleVariant}/></span><small className="bw-price-note"><Link to="/airpods-case" className="underline underline-offset-2">AirPods Case</Link> im Wert von {chf(liveAp)} gratis dazu, für AirPods 4 und 5</small>{comparison !== null && <small className="bw-price-note"><PriceComparison product={singleVariant}/></small>}</div></div>
                 {verifiedMatrixReviews(productReviews).length > 0 && <Button asChild variant="link" className="mx-rating"><a href="#bewertungen"><StarRating readOnly size={14} value={Math.round(verifiedMatrixReviews(productReviews).reduce((s,r)=>s+r.rating,0)/verifiedMatrixReviews(productReviews).length)}/><span>{(verifiedMatrixReviews(productReviews).reduce((s,r)=>s+r.rating,0)/verifiedMatrixReviews(productReviews).length).toFixed(1)} · {verifiedMatrixReviews(productReviews).length} Bewertungen</span></a></Button>}
               </div>
               <div className="mx-photos"><ProductCustomerPhotos productId="matrix" /></div>

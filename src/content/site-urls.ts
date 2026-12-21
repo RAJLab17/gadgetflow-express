@@ -64,6 +64,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     date: "12.10.2026",
     dateISO: "2026-10-12",
     priority: 0.85,
+    lastmod: "2026-12-21",
   },
   {
     slug: "nexus-iphone-18-ladegeraet",
@@ -100,12 +101,13 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     slug: "3-in-1-ladestation-apple",
     path: "/3-in-1-ladestation-iphone-apple-watch-airpods",
     title:
-      "3-in-1 Ladestation iPhone Apple Watch AirPods – die beste Lösung 2026",
+      "3-in-1 Ladestation für iPhone, Apple Watch und AirPods: worauf es ankommt",
     excerpt:
-      "Drei Geräte, ein Ladegerät. Die beste 3-in-1 Ladestation für Apple-Nutzer in der Schweiz.",
+      "Drei Geräte, ein Ladegerät. Worauf es bei einer 3-in-1 Ladestation für Apple-Nutzer in der Schweiz ankommt.",
     date: "03.05.2026",
     dateISO: "2026-05-03",
     priority: 0.85,
+    lastmod: "2026-12-21",
   },
   {
     slug: "magsafe-ladestation-schweiz",
@@ -116,6 +118,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Nicht alles was MagSafe-kompatibel heisst ist gleich gut. Was du wissen musst bevor du kaufst.",
     date: "03.05.2026",
     dateISO: "2026-05-03",
+    lastmod: "2026-12-21",
   },
   {
     slug: "iphone-standby-ladestation",
@@ -125,6 +128,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "StandBy ist Apples beste Nachttisch-Funktion. Was du brauchst um sie optimal zu nutzen.",
     date: "03.05.2026",
     dateISO: "2026-05-03",
+    lastmod: "2026-12-21",
   },
   {
     slug: "qi2-vs-qi22",
@@ -134,6 +138,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Qi2.2 ist der neue Standard. Was sich geändert hat und was das für dein iPhone bedeutet.",
     date: "02.05.2026",
     dateISO: "2026-05-02",
+    lastmod: "2026-12-21",
   },
   {
     slug: "nexus-vs-belkin-vs-anker",
@@ -143,16 +148,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Direkter Vergleich der drei beliebtesten 3-in-1 Wireless Charger für iPhone. Qi2.2, Preis, Design.",
     date: "02.05.2026",
     dateISO: "2026-05-02",
-  },
-  {
-    slug: "kabelloses-laden-buero-schweiz",
-    path: "/kabelloses-laden-buero-schweiz",
-    title:
-      "Kabelloses Laden im Büro – Kabelsalat eliminieren für Schweizer KMUs",
-    excerpt:
-      "Ein Gerät pro Arbeitsplatz statt drei Kabel. Wie Schweizer Unternehmen mit Qi2.2 Ordnung schaffen.",
-    date: "02.05.2026",
-    dateISO: "2026-05-02",
+    lastmod: "2026-12-21",
   },
   {
     slug: "kabelloses-laden-firmen-schweiz",
@@ -163,7 +159,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       "Mitarbeitende bringen eigene Ladekabel mit – ein unterschätztes Risiko. Wie KMUs das eleganter lösen.",
     date: "02.05.2026",
     dateISO: "2026-05-02",
-    lastmod: "2026-10-22",
+    lastmod: "2026-12-21",
   },
 ];
 
@@ -192,8 +188,8 @@ export const STATIC_URLS: SitemapEntry[] = [
     ],
   },
   { path: "/produkte", changefreq: "weekly", priority: 0.9 },
-  { path: "/matrix", changefreq: "weekly", priority: 0.85 },
-  { path: "/airpods-case", changefreq: "weekly", priority: 0.85 },
+  { path: "/matrix", lastmod: "2026-12-21", changefreq: "weekly", priority: 0.85 },
+  { path: "/airpods-case", lastmod: "2026-12-21", changefreq: "weekly", priority: 0.85 },
   {
     path: "/apex",
     changefreq: "weekly",
@@ -209,6 +205,7 @@ export const STATIC_URLS: SitemapEntry[] = [
 
   {
     path: "/nexus",
+    lastmod: "2026-12-21",
     changefreq: "weekly",
     priority: 0.95,
     images: [
@@ -284,7 +281,7 @@ export const STATIC_URLS: SitemapEntry[] = [
   { path: "/reviews", changefreq: "weekly", priority: 0.7 },
 
   // Blog index
-  { path: "/blog", changefreq: "weekly", priority: 0.8 },
+  { path: "/blog", lastmod: "2026-12-21", changefreq: "weekly", priority: 0.8 },
 
   // /manuals = Produktdokumentation (QR-Code auf der Verpackung). /dokumente ist Duplikat (canonical /manuals), nicht in der Sitemap.
   { path: "/manuals", changefreq: "monthly", priority: 0.5 },

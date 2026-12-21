@@ -72,7 +72,7 @@
     grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
     column-gap: var(--commerce-gap);
   }
-  #root :is(.nx-heading, .mx-heading, .ap-heading) h1 { font-size: var(--commerce-title); }
+  #root :is(.nx-heading, .mx-heading, .ap-heading) :is(.nx-title, .mx-title, .ap-title) { font-size: var(--commerce-title); }
   #root :is(.nx-subtitle, .mx-subtitle, .ap-subtitle, .nx-points, .ap-points) { font-size: var(--commerce-body); }
   #root :is(.nx-pair-card, .mx-pair-card, .ap-pair-card) > img { height: auto; object-fit: contain; }
 }

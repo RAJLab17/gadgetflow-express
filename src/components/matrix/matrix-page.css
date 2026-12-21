@@ -2,14 +2,14 @@
 .mx-page{--mx-bg:#FAF7F2;--mx-paper:#fff;--mx-ink:#24211e;--mx-muted:#6e675e;--mx-muted-dark:#D9CFC0;--mx-gold:#8A6A3A;--mx-gold-light:#B48A4E;--mx-dark:#141210;--mx-warmwhite:#FAF8F5;--mx-line:#ded8cf;--mx-tint:#f0e9de;--mx-danger:#b75b53;--mx-duo-shadow:0 16px 22px rgba(43,39,37,.18);--mx-duo-shadow-onyx:-8px 16px 20px rgba(43,39,37,.28);background:var(--mx-bg);color:var(--mx-ink);letter-spacing:0}
 
 .mx-page main{padding-top:var(--site-header-h);padding-bottom:48px}
-.mx-page h1,.mx-page h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:0}
+.mx-page .mx-title,.mx-page h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;letter-spacing:0}
 .mx-page h2{font-size:32px;line-height:1.08}
 .mx-page p{line-height:1.5}
 .mx-purchase{max-width:1100px;margin:auto;padding:8px 16px 36px;display:grid;gap:20px}
 .mx-options{min-width:0;display:flex;flex-direction:column;gap:12px}
 .mx-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.mx-heading h1{font-size:34px;line-height:1}
-.mx-subtitle{font-size:14px;margin-top:5px}
+.mx-heading .mx-title{font-size:34px;line-height:1}
+.mx-subtitle{font-size:14px;margin-top:5px;font-family:inherit;font-weight:400;line-height:1.5;letter-spacing:normal}
 .mx-price{text-align:right;flex-shrink:0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
 .mx-price del{display:block;color:var(--mx-muted);font-size:11px;font-weight:400}
 .mx-rating{display:flex;align-items:center;gap:8px;font-size:12px;min-height:44px;color:var(--mx-ink)}
@@ -157,7 +157,7 @@
 .mx-thumbnails{margin-top:10px}
 .mx-thumb{width:50px;height:60px}
 .mx-options{gap:18px}
-.mx-heading h1{font-size:52px}
+.mx-heading .mx-title{font-size:52px}
 .mx-section{padding:64px 30px}
 .mx-page h2{font-size:42px}
 .mx-features{grid-template-columns:1fr 1fr;gap:32px}
@@ -215,7 +215,7 @@
 .mx-page .mx-gallery .mx-gallery-real{object-fit:contain}
 .mx-options{gap:clamp(8px,0.7vw,10px)}
 .mx-options>.mx-photos{order:1;margin-top:0}
-.mx-heading h1{font-size:clamp(38px,4cqi,52px)}
+.mx-heading .mx-title{font-size:clamp(38px,4cqi,52px)}
 .mx-section:not(.mx-specs):not(.mx-reviews):not(.mx-faq){max-width:1360px;padding-inline:clamp(24px,3vw,40px)}
 .mx-trust{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mx-trust div{flex-direction:row}
