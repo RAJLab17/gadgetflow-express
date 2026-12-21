@@ -95,7 +95,7 @@ const AirpodsPage=()=>{
 
       if (!bundleSelected) {
         trackAddToCart([{ item_id: finish.variantId, item_name: "RAJ MATRIX AirPods 4 & 5 Case", item_variant: finish.name, price: finish.price }]);
-        const cart = await createShopifyCart(airpodsItem, undefined, [
+        const cart = await createShopifyCart(airpodsItem, [
           { key: "RAJ Referenz", value: reference },
           { key: "Quelle", value: "raj.ch/airpods-case" },
         ]);

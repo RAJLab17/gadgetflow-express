@@ -10,7 +10,7 @@ Re-run after changing page titles, descriptions, H1s or main copy:
 """
 import asyncio, json, re
 from pathlib import Path
-from playwright.async_api import async_playwright
+from playwright.async_api import async_playwright, expect
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "http://localhost:8080"
@@ -19,7 +19,7 @@ OUT = ROOT / "src/content/prerender-snapshot.json"
 paths = re.findall(r"<loc>https://raj\.ch([^<]*)</loc>", (ROOT / "public/sitemap.xml").read_text())
 paths = [p or "/" for p in dict.fromkeys(paths)]
 # Non-sitemap routes that still need their own static head (duplicates / noindex pages).
-paths += ["/dokumente", "/auto", "/launch", "/prelaunch", "/shop"]
+paths += ["/dokumente", "/auto", "/launch", "/prelaunch"]
 import sys
 if len(sys.argv) > 1:
     paths = sys.argv[1:]  # explicit paths (may include non-sitemap duplicates)
@@ -43,13 +43,23 @@ def price_free_snapshot(out):
             return {k: clean(v) for k, v in value.items()}
         return value
     for route, snap in out.items():
+        faq_token = {'/nexus': '{{NEXUS_FAQ_PRICE}}', '/matrix': '{{MATRIX_FAQ_PRICE}}'}.get(route)
+        faq_money = re.compile(r'CHF\s*\d+(?:[.,]\d+)?(?:\.–|[–—-])?')
+        def faq_clean(value):
+            if isinstance(value, str):
+                # Only FAQ monetary answers, not product prices or metadata.
+                return faq_money.sub(faq_token, value) if faq_token and re.search(r'\b(?:kostet|kosten)\b', value) else value
+            if isinstance(value, list): return [faq_clean(v) for v in value]
+            if isinstance(value, dict): return {k: faq_clean(v) for k, v in value.items()}
+            return value
+
         for key in ('description', 'ogDescription', 'twitterDescription'):
             if route in PRICE_COPY_ROUTES and snap.get(key):
                 # Do not retain a price sentence in the static fallback metadata.
                 snap[key] = re.sub(r'\s*(?:Jetzt\s+)?(?:ab\s+)?CHF\s*\d+(?:[.,]\d+)?[.–—-]*[,\s]*', ' ', snap[key]).strip()
         if route in PRICE_COPY_ROUTES:
             # Monetary paragraphs belong to live React, not the crawler template.
-            snap['blocks'] = [b for b in snap['blocks'] if not money.search(b['text']) and not b['text'].upper().startswith('BLACK WEEK')]
+            snap['blocks'] = [faq_clean(b) for b in snap['blocks'] if (not money.search(b['text']) or (faq_token and re.search(r'\b(?:kostet|kosten)\b', b['text']))) and not b['text'].upper().startswith('BLACK WEEK')]
         schemas = []
         for raw in snap['jsonLd']:
             schema = json.loads(raw)
@@ -60,7 +70,7 @@ def price_free_snapshot(out):
                     for key in ('price', 'priceSpecification', 'priceValidUntil'):
                         offer.pop(key, None)
             if route in PRICE_COPY_ROUTES:
-                schema = clean(schema)
+                schema = faq_clean(schema) if faq_token and schema.get('@type') == 'FAQPage' else clean(schema)
             schemas.append(json.dumps(schema, ensure_ascii=False, separators=(',', ':')))
         snap['jsonLd'] = schemas
     return out
@@ -71,15 +81,16 @@ EXTRACT = r"""(path) => {
     .map(s => s.textContent).filter(Boolean);
   const root = document.querySelector('main') || document.getElementById('root');
   const comparison = path === '/vergleich';
+  const captureTable = comparison || path === '/magsafe-ladestation-schweiz';
   const faqAnswers = new Map(comparison ? ld.flatMap(raw => {
     const schema = JSON.parse(raw);
     return schema['@type'] === 'FAQPage' ? schema.mainEntity.map(q => [q.name, q.acceptedAnswer.text]) : [];
   }) : []);
   const skip = el => el.closest('header, footer, nav, [aria-hidden="true"], #matrix-shell, script, style, noscript');
   const blocks = []; let len = 0;
-  for (const el of root.querySelectorAll('h1, h2, h3, p, li, details > summary' + (comparison ? ', table' : ''))) {
+  for (const el of root.querySelectorAll('h1, h2, h3, p, li, details > summary' + (captureTable ? ', table' : ''))) {
     if (skip(el)) continue;
-    if (comparison && el.tagName === 'TABLE') {
+    if (captureTable && el.tagName === 'TABLE') {
       const headers = [...el.querySelectorAll('thead th')].map(cell => cell.textContent.replace(/\s+/g, ' ').trim());
       blocks.push({ tag: 'p', text: headers.join(' | ') });
       for (const row of el.querySelectorAll('tbody tr')) {
@@ -125,12 +136,9 @@ async def main():
         ctx = await b.new_context(viewport={"width": 1280, "height": 1800})
         for path in paths:
             page = await ctx.new_page()
-            await page.goto(BASE + path, wait_until="networkidle", timeout=60000)
-            try:
-                await page.wait_for_function("document.querySelector('link[rel=canonical]') && document.querySelector('h1')", timeout=15000)
-            except Exception:
-                pass
-            await page.wait_for_timeout(800)
+            await page.goto(BASE + path, wait_until="domcontentloaded", timeout=60000)
+            await expect(page.get_by_role("heading", level=1)).to_be_visible(timeout=15000)
+            await expect(page.locator('link[rel="canonical"][data-rh]')).to_have_attribute("href", re.compile(r"^https://raj\.ch/"))
             if path in PRODUCT_ROUTES:
                 # Never capture a half-loaded Product; fail instead of saving bad SEO.
                 await page.wait_for_function("""() => [...document.head.querySelectorAll('script[type="application/ld+json"][data-rh]')].some(s => {
@@ -142,7 +150,10 @@ async def main():
             print(path, "|", data["title"], "|", data["canonical"], "|", data["h1"])
             await page.close()
         await b.close()
-    OUT.write_text(json.dumps(price_free_snapshot(out), ensure_ascii=False, indent=1) + "\n")
+    out.pop('/shop', None)
+    selected = {path: out[path] for path in paths}
+    out.update(price_free_snapshot(selected))
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     print("wrote", len(out), "routes")
 
 asyncio.run(main())

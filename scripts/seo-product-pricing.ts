@@ -31,7 +31,17 @@ export async function fetchSeoPrices(): Promise<Record<string, OfferVariant>> {
 /** Hydrate price-free source templates only with this build/request's Shopify response. */
 export function refreshSnapshotPrices(snapshot: Record<string, RouteSnapshot>, prices: Record<string, OfferVariant>) {
   const out = structuredClone(snapshot);
-  for (const snap of Object.values(out)) {
+  for (const [route, snap] of Object.entries(out)) {
+    // FAQ templates keep no saved amount; hydrate with the same offer response.
+    const token = route === '/nexus' ? '{{NEXUS_FAQ_PRICE}}' : route === '/matrix' ? '{{MATRIX_FAQ_PRICE}}' : null;
+    if (token) {
+      const pricing = productOfferPricing(prices[route]);
+      if (!pricing) throw new Error(`SEO Shopify price missing for ${route}`);
+      const value = Number(pricing.price);
+      const label = `CHF ${Number.isInteger(value) ? value : value.toFixed(2)}`;
+      snap.blocks = snap.blocks.map(block => ({...block, text: block.text.replaceAll(token, label)}));
+      snap.jsonLd = snap.jsonLd.map(raw => raw.replaceAll(token, label));
+    }
     snap.jsonLd = snap.jsonLd.map(raw => {
       const schema = JSON.parse(raw);
       if (schema['@type'] !== 'Product') return raw;

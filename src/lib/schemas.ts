@@ -129,7 +129,7 @@ export const FAQ_NEXUS_JSON_LD = {
       name: "Wie schnell lädt der RAJ NEXUS mein iPhone?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Der RAJ NEXUS lädt ein iPhone mit bis zu 25W kabellos – das ist bis zu 5x schneller als ein herkömmliches Qi-Ladegerät mit 5W. Ein iPhone ist in ca. 1,5 Stunden vollständig geladen.",
+        text: "Der RAJ NEXUS lädt laut Herstellerangabe mit bis zu 25 W. Wie viel dein iPhone nutzt, hängt vom Modell ab: Die Pro-Modelle ab iPhone 17 nehmen laut Apple bis zu 25 W auf, iPhone 16 und 16 Pro bis zu 22,5 W, das iPhone Air bis zu 20 W. iPhones ab iPhone 12 mit MagSafe laden ebenfalls, aber je nach Modell langsamer. Du brauchst ein USB-C Netzteil mit mindestens 30 W.",
       },
     },
   ],

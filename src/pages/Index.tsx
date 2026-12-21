@@ -15,8 +15,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 const META = {
   de: {
-    title: "RAJ — Power. Always there. | Gestaltet in der Schweiz · Apple-Zubehör",
-    desc: "RAJ aus Weinfelden. Gestaltet in der Schweiz: 3-in-1 Ladestation NEXUS mit Qi2.2 und bis zu 25 W sowie MagSafe-Hüllen MATRIX. Versand in 2–3 Werktagen, 30 Tage Rückgabe.",
+    title: "RAJ | Kabellose Ladestation und MagSafe-Hüllen fürs iPhone",
+    desc: "RAJ, Schweizer Marke aus Weinfelden: 3-in-1 Ladestation RAJ NEXUS mit Qi2.2 und MagSafe-Hülle RAJ MATRIX. Gratis Versand in 2–3 Werktagen.",
   },
   fr: {
     title: "RAJ — Power. Always there. | Technologie de luxe suisse",

@@ -39,7 +39,7 @@ export function loadSnapshot(root: string): Record<string, RouteSnapshot> {
   try {
     const raw = readFileSync(path.resolve(root, "src/content/prerender-snapshot.json"), "utf8");
     const all = JSON.parse(raw) as Record<string, RouteSnapshot>;
-    return Object.fromEntries(Object.entries(all).slice(0, MAX_PRERENDER_PAGES));
+    return Object.fromEntries(Object.entries(all).filter(([route]) => route !== "/shop").slice(0, MAX_PRERENDER_PAGES));
   } catch {
     return {};
   }
@@ -47,7 +47,7 @@ export function loadSnapshot(root: string): Record<string, RouteSnapshot> {
 
 export function normalizeRoute(url: string | undefined): string {
   const p = (url || "/").split(/[?#]/)[0] || "/";
-  return p.length > 1 ? p.replace(/\/+$/, "") : "/";
+  return p === "/index.html" ? "/" : p.length > 1 ? p.replace(/\/+$/, "") : "/";
 }
 
 const esc = (s: string) =>

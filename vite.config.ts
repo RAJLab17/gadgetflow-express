@@ -20,7 +20,7 @@ const airpodsPreload = `<link rel="preload" as="image" href="${ap1200.url}" imag
 const PRODUCT_FACTS: Record<string, string> = {
   "/matrix": "<h3>Modell</h3><ul><li>iPhone 17 Pro</li><li>iPhone 17 Pro Max</li><li>iPhone 18 Pro</li><li>iPhone 18 Pro Max</li></ul><h3>Farbe der Hülle</h3><ul><li>Cherry Carbon</li><li>Onyx Carbon</li></ul>",
   "/airpods-case": "<h3>Kompatibel</h3><ul><li>AirPods 4 &amp; 5</li></ul><h3>Farbe der Hülle</h3><ul><li>Cherry Carbon</li><li>Onyx Carbon</li></ul>",
-  "/nexus": "<ul><li>Qi2.2 · 25 W</li><li>3 Jahre Garantie</li><li>MagSafe</li><li>Lieferung in 2–4 Werktagen</li><li>30 Tage Rückgabe</li></ul>",
+  "/nexus": "<ul><li>Qi2.2 · 25 W</li><li>3 Jahre Garantie</li><li>MagSafe</li><li>Lieferung in 2–3 Werktagen</li><li>30 Tage Rückgabe</li></ul>",
 };
 const withFacts = (html: string, route: string) => PRODUCT_FACTS[route]
   ? html.replace(/(<noscript>\s*<div style="max-width:800px[^>]*>\s*<h1>[\s\S]*?<\/h1>)/, `$1${PRODUCT_FACTS[route]}`)

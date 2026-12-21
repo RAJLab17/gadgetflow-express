@@ -18,7 +18,7 @@ export const NEXUS_GALLERY = [
  {src:skyline,alt:'RAJ NEXUS im Büro vor der Skyline'},
 ] as const;
 export const NEXUS_FAQ = [
- ['Lädt der NEXUS mein iPhone mit 25 W?','Mit 25 W laden iPhone 16 und neuer mit iOS 26 (Qi2.2). Ältere iPhones ab iPhone 12 laden ebenfalls, aber langsamer. Für volle Leistung brauchst du ein USB-C Netzteil mit mindestens 30 W.'],
+ ['Lädt der NEXUS mein iPhone mit 25 W?','Der RAJ NEXUS lädt laut Herstellerangabe mit bis zu 25 W. Wie viel dein iPhone nutzt, hängt vom Modell ab: Die Pro-Modelle ab iPhone 17 nehmen laut Apple bis zu 25 W auf, iPhone 16 und 16 Pro bis zu 22,5 W, das iPhone Air bis zu 20 W. iPhones ab iPhone 12 mit MagSafe laden ebenfalls, aber je nach Modell langsamer. Du brauchst ein USB-C Netzteil mit mindestens 30 W.'],
  ['Welche Geräte kann ich laden?','iPhone 12 bis 18, Apple Watch und AirPods mit kabellosem Ladecase. Alle drei gleichzeitig.'],
  ['Ist ein Netzteil dabei?','Nein. Im Paket sind NEXUS und USB-C Kabel. Du brauchst ein USB-C Power-Delivery-Netzteil mit mindestens 30 W, zum Beispiel ein MacBook-Netzteil. Schwächere Netzteile laden langsamer oder brechen ab.'],
  ['Lädt er auch durch die Hülle?','Ja, durch dünne MagSafe-Hüllen wie die MATRIX. Dicke Hüllen, Kartenhalter oder Metallplatten unterbrechen das Laden.'],

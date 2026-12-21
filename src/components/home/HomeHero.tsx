@@ -186,7 +186,7 @@ const HomeHero = () => {
 
       {/* Textblock */}
       <div className="hh-text">
-        <p className={`hh-eyebrow${blackWeek ? " bw-hero-eyebrow" : ""}`}>{blackWeek ? "Black Week · bis 30. November" : "Gestaltet in der Schweiz · Weinfelden"}</p>
+        <p className={`hh-eyebrow${blackWeek ? " bw-hero-eyebrow" : ""}`}>{blackWeek ? "Black Week · bis 30. November" : "SCHWEIZER MARKE · WEINFELDEN"}</p>
         <h1 id="home-hero-title" className="hh-title">
           <span className="hh-title-line1">Energie,</span>
           <span className="hh-title-line2">in Form gegossen.</span>

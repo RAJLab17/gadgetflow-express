@@ -45,14 +45,14 @@ import {
 } from "@/components/matrix/matrixCommerce";
 import { airpodsThumbs, matrixDefaultGalleryRender, renderSizes } from "@/assets/matrix/responsiveRenders";
 import MobileProductBuyBar from "@/components/product/MobileProductBuyBar";
-import { productOfferPricing } from '@/lib/productOffer';
+import { productOfferPricing, faqOfferText } from '@/lib/productOffer';
 import MobileSelectionPreview from "@/components/product/MobileSelectionPreview";
 
 import MatrixGallery from '@/components/matrix/MatrixGallery';
 import MatrixEditorial from '@/components/matrix/MatrixEditorial';
 import { MATRIX_FAQ } from '@/components/matrix/matrixFaq';
 import { matrixUrlSelection } from '@/components/matrix/matrixConfig';
-import { chf, chfShort, amount, fillPrices, comparisonAmount } from '@/lib/livePrice';
+import { chf, chfShort, amount, comparisonAmount } from '@/lib/livePrice';
 import { verifiedMatrixReviews } from '@/components/matrix/MatrixReviews';
 import StarRating from '@/components/reviews/StarRating';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -390,7 +390,7 @@ const MatrixPage = () => {
         <meta property="og:url" content="https://raj.ch/matrix" />
         {shareImageTags(shareImages.matrix)}
         {offerPricing && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
-        <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:MATRIX_FAQ.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:fillPrices(f.a,{MATRIX:amount(liveMatrix?.price)})}}))})}</script>
+        <script type="application/ld+json">{JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:MATRIX_FAQ.map(f=>({"@type":"Question",name:f.q,acceptedAnswer:{"@type":"Answer",text:faqOfferText(f.a,'MATRIX',singleVariant)}}))})}</script>
       </Helmet>
 
       <div className="mx-page min-h-screen">
@@ -416,7 +416,7 @@ const MatrixPage = () => {
               <div className="mx-trust">{[{Icon:Truck,text:'Gratis Versand, 2 bis 3 Tage'},{Icon:RotateCcw,text:'30 Tage gratis Rückgabe'},{Icon:MapPin,text:'Support aus der Schweiz'},{Icon:PencilRuler,text:'Gestaltet in der Schweiz'}].map(({Icon,text})=><div key={text}><Icon strokeWidth={1.5}/><span>{text}</span></div>)}</div>
             </div>
           </section>
-          <MatrixEditorial/>
+          <MatrixEditorial faqVariant={singleVariant}/>
         </main>
         <Footer/>
         <MobileSelectionPreview gallerySelector=".mx-gallery-frame" revision={previewRevision} image={renderSizes.get(caseThumbSrc)?.thumb ?? caseThumbSrc} label={`${caseId === "cherry" ? "Cherry" : "Onyx"} · ${device.name}`} announcement={`${caseFinish.name} auf iPhone ${device.name}${modelId ? ` · ${model.name}` : ""}`} preloadImages={PREVIEW_IMAGES}/>

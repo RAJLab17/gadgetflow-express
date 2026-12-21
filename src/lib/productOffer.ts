@@ -1,3 +1,13 @@
+/** FAQ copy uses the exact same validated Shopify variant as the Product offer. */
+export function faqOfferText(text: string, key: string, variant?: OfferVariant | null): string {
+  if (!text.includes(`{{${key}}}`)) return text;
+  const pricing = productOfferPricing(variant);
+  if (!pricing) return 'Der aktuelle Preis wird gerade aus dem Shop geladen.';
+  const value = Number(pricing.price);
+  const label = `CHF ${Number.isInteger(value) ? value : value.toFixed(2)}`;
+  return text.split(`{{${key}}}`).join(label);
+}
+
 /** SEO only: never turn an absent/invalid Shopify amount into a fallback price. */
 export interface OfferVariant {
   price: { amount: string; currencyCode: string };
