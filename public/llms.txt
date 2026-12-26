@@ -35,7 +35,7 @@
 - Preis: CHF 69 (Schwarz), CHF 75 (Silber).
 - Kompatibel: iPhone mit MagSafe oder MagSafe-Hülle (z. B. RAJ MATRIX).
 - Eigenschaften: MagSafe Autohalterung mit Qi2.2, laut Herstellerangabe bis zu 25 W.
-- Verfügbarkeit: Voraussichtlich ab Ende November 2026. Jetzt vormerken.
+- Verfügbarkeit: Voraussichtlich ab November 2027. Jetzt vormerken.
 
 ## Über RAJ
 RAJ ist eine Schweizer Marke mit Qi2.2 3-in-1 Ladestation und Support aus dem Thurgau, mit Sitz in Weinfelden. Support per E-Mail an info@raj.ch, Antwort innert 24 Stunden auf Deutsch.
@@ -46,7 +46,7 @@ RAJ plant Produktwelten für Apple-Nutzer:
 - **NEXUS** — 3-in-1 Qi2.2 Wireless Charger (verfügbar)
 - **MATRIX** — MagSafe Carbon-Hülle für iPhone 17 Pro bis 18 Pro Max (verfügbar) — https://raj.ch/matrix
 - **AURORA** — iPhone-Hüllen, Roségold (in Vorbereitung)
-- **APEX** — MagSafe Autohalterung mit Qi2.2. Voraussichtlich ab Ende November 2026. CHF 69 (Schwarz), CHF 75 (Silber). — https://raj.ch/apex
+- **APEX** — MagSafe Autohalterung mit Qi2.2. Voraussichtlich ab November 2027. CHF 69 (Schwarz), CHF 75 (Silber). — https://raj.ch/apex
 - **ATLAS** — Travel & On-the-Go (geplant)
 - **ATELIER** — Workspace / Desk (geplant)
 
@@ -88,7 +88,7 @@ RAJ GmbH is a Swiss consumer electronics brand founded in 2026 in Weinfelden, Th
 - [RAJ NEXUS](https://raj.ch/nexus): 3-in-1 Qi2.2 Wireless Charger
 - [RAJ MATRIX](https://raj.ch/matrix): MagSafe Carbon-Hülle für iPhone 17 Pro, 17 Pro Max, 18 Pro und 18 Pro Max; aktuelle Einzel- und Setpreise auf der Produktseite
 - [MATRIX AirPods Case](https://raj.ch/airpods-case): Hülle in Cherry Carbon oder Onyx Carbon für AirPods 4 & 5, CHF 35
-- [APEX](https://raj.ch/apex): MagSafe Autohalterung mit Qi2.2. Voraussichtlich ab Ende November 2026. CHF 69 (Schwarz), CHF 75 (Silber).
+- [APEX](https://raj.ch/apex): MagSafe Autohalterung mit Qi2.2. Voraussichtlich ab November 2027. CHF 69 (Schwarz), CHF 75 (Silber).
 - [Qi2 erklärt](https://raj.ch/qi2-erklaert): Qi2 vs. Qi2.2
 - [Vergleich](https://raj.ch/vergleich): RAJ NEXUS vs. Belkin vs. Anker
 - [Reviews](https://raj.ch/reviews): Kundenbewertungen
@@ -134,4 +134,4 @@ RAJ GmbH is a Swiss consumer electronics brand founded in 2026 in Weinfelden, Th
 - **Response time:** within 24h, in German
 
 ## Last Updated
-18.11.2026
+26.12.2026

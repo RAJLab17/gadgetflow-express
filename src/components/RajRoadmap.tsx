@@ -40,7 +40,7 @@ const milestones: Milestone[] = [
     name: "RAJ APEX",
     status: "early",
     etaKey: "brand.road.eta.soon",
-    etaText: "Voraussichtlich ab Ende November 2026",
+    etaText: "Voraussichtlich ab November 2027",
     href: "/apex",
     image: apexCarImage,
     imageAlt: "RAJ APEX MagSafe Auto-Ladehalterung im Fahrzeug",

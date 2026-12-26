@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] APEX: Liefertermin überall auf November 2027 (availabilityStarts 2027-11-01, PreOrder, CHF 69/75 unverändert), llms.txt Stand 26.12.2026; MATRIX: sieben echte verifizierte Bewertungen samt 5.0/Anzahl und Review-JSON-LD im Bot-HTML, Browser/Googlebot und Tests geprüft; nicht veröffentlicht.
 - [x] Internal links: crawler HTML with menu, footer and in-text links; footer «Ratgeber» column; product dropdown with MATRIX AirPods Case; «Mehr erfahren» blocks; descriptive H1s; office page retired to company page; sitemap lastmod 2026-12-21 for changed pages. Not published.
 
 - [x] Targeted December SEO copy: live FAQ prices/delivery/Watt answer, homepage origin metadata, full replacement MagSafe guide, removed shop crawler copy, searched legacy claims. Desktop 1280/mobile 390 and Googlebot/GPTBot raw HTML verified; live FAQ/offer tests pass at 99/59/35, build OK; no publication. Existing AirPods call-signature error repaired without commerce changes.

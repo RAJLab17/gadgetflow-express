@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { productOfferPricing, faqOfferText } from '../src/lib/productOffer';
 import { fetchSeoPrices, refreshSnapshotPrices } from './seo-product-pricing';
 import { loadSnapshot, renderRouteHtml, normalizeRoute, renderRetiredHtml } from './prerender';
@@ -36,6 +37,30 @@ for (const route of ['/nexus', '/matrix']) {
   assert.ok(refreshed[route].blocks.some(b=>b.text === priceAnswer), 'Full FAQ price answer remains in bot HTML');
   assert.ok(!JSON.stringify(refreshed[route]).includes('_FAQ_PRICE}}'), 'No unfilled FAQ template');
 }
+const matrixProduct = snapshot['/matrix'].jsonLd.map(s=>JSON.parse(s)).find(s=>s['@type']==='Product');
+assert.ok(matrixProduct.aggregateRating, 'MATRIX Product has an AggregateRating');
+const matrixReviewCount = matrixProduct.aggregateRating.reviewCount;
+assert.equal(matrixProduct.review.length, matrixReviewCount, 'All current MATRIX reviews are in Product JSON-LD');
+const matrixBlocks = snapshot['/matrix'].blocks.map(b=>b.text);
+assert.ok(!matrixBlocks.includes('Bewertungen werden geladen…'), 'MATRIX crawler HTML has no loading placeholder');
+assert.ok(matrixBlocks.includes(String(matrixProduct.aggregateRating.ratingValue.toFixed(1))), 'MATRIX crawler HTML shows the average');
+assert.ok(matrixBlocks.includes(`${matrixReviewCount} Bewertungen`), 'MATRIX crawler HTML shows the review count');
+for (const review of matrixProduct.review) {
+  assert.ok(matrixBlocks.includes(review.name), `MATRIX crawler HTML includes ${review.author.name}'s review title`);
+  assert.ok(matrixBlocks.includes(review.reviewBody), `MATRIX crawler HTML includes ${review.author.name}'s review text`);
+}
+const apex = snapshot['/apex'];
+assert.ok(apex.description?.endsWith('Voraussichtlich ab November 2027.'), 'APEX meta description has the new availability');
+const apexProduct = apex.jsonLd.map(s=>JSON.parse(s)).find(s=>s['@type']==='Product');
+assert.deepEqual(apexProduct.offers.map((o:any)=>o.price).sort((a:number,b:number)=>a-b), [69,75], 'APEX prices are unchanged');
+for (const offer of apexProduct.offers) {
+  assert.equal(offer.availability, 'https://schema.org/PreOrder');
+  assert.equal(offer.availabilityStarts, '2027-11-01');
+}
+const llms = readFileSync('public/llms.txt', 'utf8');
+assert.equal((llms.match(/Voraussichtlich ab November 2027/g)||[]).length, 3, 'All three APEX entries in llms.txt use the new availability');
+assert.ok(llms.includes('## Last Updated\n26.12.2026'), 'llms.txt has today\'s date');
+assert.ok(!JSON.stringify(snapshot).includes('Ende November 2026') && !llms.includes('Ende November 2026'), 'No old APEX availability remains');
 assert.equal(snapshot['/shop'], undefined, 'No old shop crawler page');
 const shopHtml = renderRetiredHtml('/shop')!;
 assert.ok(shopHtml.includes('<meta http-equiv="refresh" content="0; url=/nexus" />'), '/shop refreshes to /nexus immediately');

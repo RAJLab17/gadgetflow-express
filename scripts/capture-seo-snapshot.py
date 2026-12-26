@@ -87,6 +87,7 @@ EXTRACT = r"""(path) => {
   const root = document.querySelector('main') || document.getElementById('root');
   const comparison = path === '/vergleich';
   const captureTable = comparison || path === '/magsafe-ladestation-schweiz';
+  const reviewAverage = path === '/matrix' ? ', #bewertungen .mx-review-summary strong' : '';
   const faqAnswers = new Map(comparison ? ld.flatMap(raw => {
     const schema = JSON.parse(raw);
     return schema['@type'] === 'FAQPage' ? schema.mainEntity.map(q => [q.name, q.acceptedAnswer.text]) : [];
@@ -115,7 +116,7 @@ EXTRACT = r"""(path) => {
   };
   const BLOCKS = 'h1, h2, h3, p, li, summary';
   const blocks = []; let len = 0;
-  for (const el of root.querySelectorAll('h1, h2, h3, p, li, details > summary' + (captureTable ? ', table' : ''))) {
+  for (const el of root.querySelectorAll('h1, h2, h3, p, li, details > summary' + reviewAverage + (captureTable ? ', table' : ''))) {
     if (skip(el)) continue;
     if (captureTable && el.tagName === 'TABLE') {
       const headers = [...el.querySelectorAll('thead th')].map(cell => cell.textContent.replace(/\s+/g, ' ').trim());
@@ -194,6 +195,15 @@ async def main():
                   const schema = JSON.parse(s.textContent);
                   return schema['@type'] === 'Product' && /^\\d+\\.\\d{2}$/.test(schema.offers?.price);
                 })""", timeout=30000)
+            if path == '/matrix':
+                # Reviews use the same approved query as NEXUS; wait until the
+                # real MATRIX reviews and their summary have rendered.
+                await expect(page.locator('#bewertungen .mx-review-summary')).to_be_visible(timeout=30000)
+                count_text = await page.locator('#bewertungen .mx-review-summary p').inner_text()
+                review_count = int(re.search(r'\d+', count_text).group())
+                if review_count > 3:
+                    await page.get_by_role('button', name=re.compile(r'^Alle \d+ Bewertungen anzeigen$')).click()
+                await expect(page.locator('#bewertungen .mx-review')).to_have_count(review_count, timeout=15000)
             data = await page.evaluate(EXTRACT, path)
             out[path] = data
             print(path, "|", data["title"], "|", data["canonical"], "|", data["h1"])

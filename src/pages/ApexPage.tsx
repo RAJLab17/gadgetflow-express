@@ -115,6 +115,7 @@ const APEX_JSON_LD = {
     price: v.price,
     itemCondition: "https://schema.org/NewCondition",
     availability: IS_LIVE ? "https://schema.org/InStock" : "https://schema.org/PreOrder",
+    availabilityStarts: "2027-11-01",
     url: "https://raj.ch/apex",
     seller: { "@type": "Organization", name: "RAJ GmbH" },
     hasMerchantReturnPolicy: APEX_RETURN_POLICY,
@@ -139,7 +140,7 @@ const FAQ_APEX_JSON_LD = {
       name: "Wann kann ich RAJ APEX kaufen?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "RAJ APEX ist voraussichtlich ab Ende November 2026 verfügbar. Trage dich mit deiner E-Mail-Adresse ein, um dich unverbindlich vorzumerken und als Erster informiert zu werden.",
+        text: "RAJ APEX ist voraussichtlich ab November 2027 verfügbar. Trage dich mit deiner E-Mail-Adresse ein, um dich unverbindlich vorzumerken und als Erster informiert zu werden.",
       },
     },
     {
@@ -262,7 +263,7 @@ const ApexPage = () => {
     <>
       <Helmet>
         <title>MagSafe Autohalterung mit Qi2.2 und 25 W | RAJ APEX Schweiz</title>
-        <meta name="description" content="RAJ APEX: MagSafe Auto-Ladehalterung mit bis zu 25W. Wähle zwischen Dashboard-Montage (APEX Dash) oder Lüftungsdüse (APEX Vent). Swiss Brand." />
+        <meta name="description" content="RAJ APEX: MagSafe Auto-Ladehalterung mit bis zu 25W. Wähle zwischen Dashboard-Montage (APEX Dash) oder Lüftungsdüse (APEX Vent). Swiss Brand. Voraussichtlich ab November 2027." />
         <link rel="canonical" href="https://raj.ch/apex" />
         <meta property="og:title" content="MagSafe Autohalterung mit Qi2.2 und 25 W | RAJ APEX Schweiz" />
         <meta name="twitter:title" content="MagSafe Autohalterung mit Qi2.2 und 25 W | RAJ APEX Schweiz" />
@@ -387,7 +388,7 @@ const ApexPage = () => {
                     </span>
                   </div>
                   <p className="text-sm mb-4 text-muted-foreground">
-                    Voraussichtlich ab Ende November 2026.
+                    Voraussichtlich ab November 2027.
                   </p>
 
                   <AnimatePresence mode="wait">
@@ -408,7 +409,7 @@ const ApexPage = () => {
                   {[
                     { i: <RotateCcw className="w-3.5 h-3.5" />, t: "30 Tage Rückgabe" },
                     { i: <img src={logoTransparent} alt="" aria-hidden="true" className="w-4 h-4 object-contain" />, t: "Swiss Brand" },
-                    { i: <Truck className="w-3.5 h-3.5" />, t: "Lieferung ab Ende November 2026" },
+                    { i: <Truck className="w-3.5 h-3.5" />, t: "Lieferung ab November 2027" },
                   ].map((b, i) => (
                     <span key={i} className="inline-flex items-center gap-1.5">
                       {b.i} {b.t}
